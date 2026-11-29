@@ -36,6 +36,7 @@ Dieser Bereich erklärt, wie Produkte von Amazon (oder aus dem Angebot eines eBa
 14. [eBay-Artikelseiten: die violette Lupe](#14-ebay-artikelseiten-die-violette-lupe)
 15. [Was dieser Bereich nicht kann](#15-was-dieser-bereich-nicht-kann)
 16. [Neu in Version 46.0](#16-neu-in-version-460)
+17. [Für US-Konten (amazon.com → ebay.com)](#17-für-us-konten-amazoncom--ebaycom)
 
 ---
 
@@ -394,6 +395,8 @@ Wichtige Zusammenhänge:
 ---
 
 ## 7. Die Einstellung Domain und das Amazon-Land deiner Produkte
+
+**Neuere Versionen** (unten in der Seitenleiste steht „Marktplatz: …“): Das Amazon-Land kommt nicht mehr aus „Domain“, sondern aus dem Land deines Zugangs – amazon.de bei deutschen Konten, amazon.com bei US-Konten. Das Feld heißt dort „Land“ und ist mit Anmeldung nur eine Anzeige. Links von der Amazon-Seite des **anderen** Landes (amazon.com in einem deutschen Konto, amazon.de in einem US-Konto) nimmt die Produkt-Datenbank dann gar nicht erst an. Einzelheiten in [Abschnitt 17](#17-für-us-konten-amazoncom--ebaycom). Was unten über „Domain“ steht, gilt für ältere Versionen.
 
 Die Einstellung steht in den Einstellungen, Reiter **„Preise & Listing“**, Karte **„Listing“**, Feld **„Domain“** (darunter klein: „eBay-Seite, z. B. DE = ebay.de“). Auswahl: „Keine“, „USA“, „CA“, „UK“, „AU“, „DE“, „FR“, „IT“, „ES“, „NL“.
 
@@ -878,6 +881,8 @@ Der Browser-Lister kann diese Funde später listen (Quelle „Konkurrenz-Scanner
 
 Der Scanner ist auf **eBay.de und amazon.de** ausgelegt: Er sucht immer auf amazon.de, öffnet Artikelseiten auf ebay.de und liest Preise nur in „EUR“ und Verkaufszahlen nur mit dem Wort „verkauft“. Auf einer eBay-Seite ohne EUR-Preise fehlt deshalb der eBay-Preis – mit eingeschalteter Preisprüfung wird dann jeder Treffer als „Preis unbekannt“ übersprungen. Die Funde werden immer als amazon.de-Produkte gespeichert und gelistet (unabhängig von „Domain“). **Nicht sicher belegt:** ob er auf anderen eBay-Ländern überhaupt brauchbare Ergebnisse liefert – davon ist eher nicht auszugehen.
 
+**Neuere Versionen:** Der Scanner richtet sich nach dem Land deines Zugangs. Bei einem deutschen Konto bleibt alles wie oben; ein Link zu ebay.com startet dort keinen Scan. Bei einem US-Konto scannt er nur Verkäufer auf ebay.com und sucht auf amazon.com ([Abschnitt 17](#17-für-us-konten-amazoncom--ebaycom)).
+
 Er arbeitet nur mit dem, was du auch im Browser siehst: Er öffnet echte Tabs und liest die angezeigten Seiten.
 
 **Wichtig:** Die Funde des Scanners liegen – anders als die Produkt-Datenbank – **nur in diesem Chrome-Profil**, nicht auf dem Server. Deine anderen Geräte sehen sie nicht. Zum Umziehen gibt es „Exportieren (CSV)“ und „Importieren (CSV)“ (Abschnitt 12.6).
@@ -1249,3 +1254,35 @@ Das findet ein Kunde der Vorversion in diesem Bereich jetzt anders:
 
 - Das Feld „Bildabstand max.“ ist weg – der Bildabstand ist fest eingestellt.
 - Die Knöpfe heißen „Scan starten“ und „Stoppen“; die Karten heißen „Verkäufer scannen“ und „Gefundene Produkte“; die Spalte „eBay-Preis“ heißt „Verkäufer-Preis“, der Knopf je Zeile „Verwerfen“. Am Ende eines gestoppten Scans steht „Gestoppt.“ statt „Abgebrochen.“
+
+---
+
+## 17. Für US-Konten (amazon.com → ebay.com)
+
+Gilt, wenn unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“ steht (Überblick in `konto-und-installation.md`, Abschnitt 21). Das Amazon-Land ist dann immer **amazon.com**, die eBay-Seite **ebay.com**.
+
+### 17.1 Produkt-Datenbank
+
+- Produkte werden als amazon.com-Links angezeigt, mit „Als TXT exportieren“ exportiert und von Browser-Lister und CSV-Lister auf amazon.com geöffnet. Das Beispiel im Feld zum Einfügen zeigt einen amazon.com-Link.
+- **Links von amazon.de werden nicht aufgenommen.** Fügst du welche ein, beginnt die Meldung mit „⚠️“ statt „✅“ und nennt sie, z. B.: „… 3 Links gehören zu amazon.de – nicht aufgenommen (dein Zugang ist auf amazon.com eingestellt).“ Die übrigen Links werden ganz normal übernommen.
+- Reine ASINs (ohne Link) werden angenommen und gelten als amazon.com-Produkte. Gibt es die ASIN auf amazon.com nicht, scheitert das Listen später mit „Produktseite existiert nicht“.
+
+### 17.2 Knopf „→ Datenbank“ auf Amazon-Suchseiten (Grabber)
+
+- Auf **amazon.com** arbeitet der Knopf wie in Abschnitt 3 beschrieben. „Preis ab“ und „Preis bis“ sind dort Dollar-Beträge.
+- Auf **amazon.de** ist der Knopf gesperrt. Er zeigt „⛔ Dein Zugang ist auf amazon.com eingestellt – diese Seite ist amazon.de.“ (beim Darüberfahren: „Von dieser Seite wird nichts in die Datenbank übernommen.“). Auch „Ganzer Shop“ übernimmt dort nichts; die Meldung endet dann mit „Von dieser Seite wird nichts übernommen.“
+- Werden beim Übernehmen Links der anderen Amazon-Seite abgewiesen, steht in der Meldung zusätzlich „· … von amazon.de nicht übernommen (dein Zugang: amazon.com)“.
+
+### 17.3 Konkurrenz-Scanner
+
+- Er scannt nur Verkäufer auf **ebay.com** (Beispiel im Feld: `https://www.ebay.com/str/verkaeufername`), öffnet Artikelseiten auf ebay.com und sucht auf **amazon.com**. Preise liest er in Dollar (z. B. „$24.99“), Verkaufszahlen mit „sold“. „und mindestens … $“ ist ein Dollar-Betrag.
+- **Link einer anderen eBay-Seite** (z. B. ebay.de): Der Scan startet nicht. Rote Meldung: „Der Link zeigt auf ebay.de, dieser Zugang ist auf ebay.com (USA) eingestellt – Scan nicht gestartet. Bitte den Link zur Verkäufer-Seite auf ebay.com einfügen.“
+- **amazon.com zeigt Euro oder eine andere fremde Währung:** Der Scan stoppt mit „amazon.com zeigt die Preise in Euro statt Dollar („…“) – Scan gestoppt. Bei Amazon unter „Language & Currency“ die Währung USD und unter „Deliver to“ eine US-PLZ einstellen, dann neu starten.“ Was bis dahin gefunden wurde, bleibt in der Liste.
+- Funde werden je Land gespeichert. Der Browser-Lister nimmt bei einem US-Konto nur die Funde für die USA.
+- **„Importieren (CSV)“** übernimmt keine Zeilen eines anderen Landes. Dann steht z. B. „Nichts übernommen: 5 gehören zu amazon.de, dieser Zugang ist auf amazon.com eingestellt.“ oder, wenn ein Teil passt, „… von … übernommen, … gehören zu amazon.de – nicht übernommen“.
+- **Nicht sicher belegt:** ob der Scanner Preise und Verkaufszahlen auf ebay.com in jedem Fall richtig liest (z. B. Angaben wie „1K+ sold“). Fehlen bei vielen Produkten der Preis oder die Verkaufszahl, frag den Betreiber.
+
+### 17.4 Amazon-Produktseiten
+
+- Der eBay-Suchknopf am Titel einer amazon.com-Produktseite sucht auf ebay.com.
+- Prüft ein Lister eine amazon.com-Seite ohne US-Lieferadresse oder mit Euro-Preisen, steht im Tab-Titel dieser Seite vorne „WARNUNG! KEINE US-LIEFERADRESSE BEI AMAZON - “ bzw. „WARNUNG! AMAZON ZEIGT EURO STATT DOLLAR - “ (siehe `listen-auf-ebay.md`, Abschnitt 29).

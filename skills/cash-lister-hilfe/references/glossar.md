@@ -149,7 +149,7 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Dein Abo** – Karte ganz unten im Dashboard (nur angemeldet und wenn für dich ein Abo abgerechnet wird): Marker, Statuszeile, „Shops“, „Monatlich“, je nach Stand „Erste Abbuchung“, „Gekündigt zum“ oder „Zugang bis“, Knöpfe „Abo verwalten“ und „Zahlungsseite“. → Konto 7.3, Dash 14.3
 
-**Domain / Marktplatz / eBay-Land** – Einstellungen → Reiter „Preise & Listing“ → Karte „Listing“ → „Domain“ (früher „Domain:“ im Popup). Bestimmt die eBay-Seite, die Sprache des KI-Titels und auf welcher Amazon-Seite die Produkte aus der Produkt-Datenbank geöffnet werden. Nach einer Neuinstallation normalerweise „DE“ – trotzdem prüfen. Nicht „Keine“ wählen (früher „None“). → Einst 6.1, Produkte 7
+**Domain / Marktplatz / eBay-Land** – Einstellungen → Reiter „Preise & Listing“ → Karte „Listing“ → „Domain“ (früher „Domain:“ im Popup). Bestimmt die eBay-Seite, die Sprache des KI-Titels und auf welcher Amazon-Seite die Produkte aus der Produkt-Datenbank geöffnet werden. Nach einer Neuinstallation normalerweise „DE“ – trotzdem prüfen. Nicht „Keine“ wählen (früher „None“). In neueren Versionen heißt das Feld **„Land“** und kommt aus dem Zugang (siehe dort). → Einst 6.1, Produkte 7
 
 **Doppelt / Duplikat / Dublette** – mehrere Schutzmechanismen mit ähnlichen Namen:
 - Eigene Doppelt-Liste beim Listen („Produkt ist schon gelistet (Duplikat)“, früher „Item is duplicate“): gilt je Chrome-Profil. → Listen 20
@@ -164,13 +164,15 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 ## E
 
-**EAN / UPC / GTIN** – Strichcode-Nummern für Produkte. Der Browser-Lister trägt „Does not apply“ ein (je nach Domain ins EAN- oder UPC-Feld). Der CSV-Lister übernimmt eine echte EAN von Amazon, sonst „Nicht zutreffend“. → Einst 6.1, 7.4; Listen 12; Übersicht/CSV B10
+**EAN / UPC / GTIN** – Strichcode-Nummern für Produkte. Der Browser-Lister trägt „Does not apply“ ein (je nach Domain ins EAN- oder UPC-Feld). Der CSV-Lister übernimmt eine echte EAN von Amazon, sonst „Nicht zutreffend“. Bei **US-Konten** gilt die UPC: Der Browser-Lister setzt UPC „Does not apply“, der CSV-Lister nimmt eine echte Nummer von Amazon, sonst UPC „Does not apply“. → Einst 6.1, 7.4; Listen 12, 29; Übersicht/CSV B10, B21
 
 **eBay & Rahmenbedingungen** – Reiter der Einstellungen (in älteren Ständen nur „eBay“) mit den Karten „Rahmenbedingungen“, „Beim Einstellen“, „Neu: Sonstige“, „Server & Produkt-Vergabe“ und „Server-Modus“. → Einst 10–13
 
+**eBay Motors** – eBays Bereich für Fahrzeuge, Teile und Zubehör. Bei US-Konten meidet der CSV-Lister diese Kategorien; schlägt eBay nur solche vor, wird das Produkt zurückgestellt und beim zweiten Mal in einem späteren Lauf aussortiert. → Übersicht/CSV B21, Meldungen 24
+
 **eBay-Link** – Spalte im Statusbericht mit dem Link zum neuen Angebot. Kann leer bleiben, obwohl das Angebot online ist. → Listen 18.3, 23.2
 
-**eBay-Seite** – Auswahl im Tracker (Karte „Filter“; früher „Listing Site:“): auf welcher Amazon-Seite geprüft und zu welcher eBay-Seite hochgeladen wird. Auf dasselbe Land wie „Domain“ stellen, nicht „Keine“. → Tracker 6.2
+**eBay-Seite** – Auswahl im Tracker (Karte „Filter“; früher „Listing Site:“): auf welcher Amazon-Seite geprüft und zu welcher eBay-Seite hochgeladen wird. Auf dasselbe Land wie „Domain“ stellen, nicht „Keine“. In neueren Versionen keine Auswahl mehr, sondern nur die Anzeige „Land: …“ (das Land kommt aus dem Zugang). → Tracker 6.2, 28
 
 **Einrichtungsdatei / zugang.json / Zugangsdatei** – die Datei vom Betreiber mit deinem Anmeldenamen und Passwort (`zugang.json` oder `leck-atakan-einrichtung-<Benutzername>.json`; beide Namen gehen). Damit meldest du dich im Dashboard mit „Einrichtungsdatei einlesen“ an (früher „Einstellungen importieren“ im Anmeldefenster des Popups), und das Update-Programm holt damit neue Versionen. Neben `update.bat` liegen lassen, nicht weitergeben. → Konto 2, 5.3; Dash 9.3
 
@@ -183,6 +185,8 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 **Entwicklermodus** – Schalter oben rechts in `chrome://extensions`. Muss an sein, damit Chrome die entpackte Extension laden kann; anlassen. → Konto 2
 
 **ERROR_503** – Kennwort im Tracker-Status für Abrufprobleme (Sperrseite, Zeitüberschreitung, Tab-Ladefehler). Ändert nichts an deinen Angeboten; zählt für die Sperr-Pause „⏳ Kurz warten!“. → Tracker 9.2, 16.1
+
+**ERROR_LAND** – Kennwort im Tracker-Status bei US-Konten: amazon.com zeigt im Tracker-Profil keine US-Lieferadresse oder keine Dollar-Preise. Ändert nichts an deinen Angeboten, löst aber sofort die Notbremse aus. → Tracker 28, Meldungen 24
 
 **Export / Import (Einstellungen)** – Einstellungen → Reiter „Sicherung“ → Karte „Als Datei“: „Einstellungen exportieren“ speichert `einstellungen-privat-<Datum>.json` mit Einstellungen und Schlüsseln, **ohne** Produkt-Datenbank (die liegt seit 46.0 auf dem Server); „Einstellungen importieren“ spielt sie wieder ein und ersetzt dabei Werte. Datei nicht weitergeben. Früher im Popup. → Konto 10, Einst 16.1, 16.2
 
@@ -222,7 +226,7 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Google Sheets / Sheet / Sheet-Abgleich / Web-App-URL** – Tracker, Karte „Google Sheets“ (drei Felder). Die Extension liest deine Sheets und nimmt dort als gelistet geführte Produkte nicht in die Produkt-Datenbank auf. In der Produkt-Datenbank gibt es dazu „Sheet-Abgleich prüfen“. → Produkte 11, Tracker 17
 
-**GPSR** – EU-Produktsicherheitsverordnung (Angaben zu Hersteller und verantwortlicher Person in der EU). Einstellungen → Reiter „Produkt-Filter“ → Karte „Beim Listen“ → „GPSR-Angaben übernehmen“ (Standard aus; früher „GPSR-Angaben holen“). → Einst 7.3, Listen 9.3
+**GPSR** – EU-Produktsicherheitsverordnung (Angaben zu Hersteller und verantwortlicher Person in der EU). Einstellungen → Reiter „Produkt-Filter“ → Karte „Beim Listen“ → „GPSR-Angaben übernehmen“ (Standard aus; früher „GPSR-Angaben holen“). Bei US-Konten ausgeblendet und ohne Wirkung. → Einst 7.3, Listen 9.3
 
 **Grabber / Produkt-Grabber / „→ Datenbank“-Knopf / blauer Knopf** – der dunkelblaue Knopf unten rechts auf Amazon-Suchseiten und im Verkäufer-Schaufenster (z. B. „📦 48 Produkte → Datenbank“), der Produkte in die Produkt-Datenbank übernimmt. Nur mit Anmeldung und erreichbarem Server. → Produkte 3, 4, 5
 
@@ -284,7 +288,11 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Ladenhüter** – Angebote, die lange nichts verkauft haben; findest du in der Verkaufs-Übersicht im Reiter „Wann zuletzt verkauft“. → Übersicht/CSV A6, A7
 
+**Land / Marktplatz / USA / US-Konto** – In neueren Versionen gehört zu jedem Zugang ein Land: Deutschland (amazon.de → ebay.de) oder USA (amazon.com → ebay.com). Das Land legt der Betreiber fest. Zu sehen unten in der Seitenleiste („Marktplatz: amazon.com → ebay.com“), in den Einstellungen im Feld „Land“ (früher „Domain“; mit Anmeldung nur Anzeige, „Wird über deinen Zugang festgelegt“) und im Tracker bei „eBay-Seite“ („Land: USA“). Was bei US-Konten anders ist, steht gesammelt in Konto 21. → Konto 21, Einst 6.1, Dash 4.3
+
 **Lastschrift / SEPA / „Zahlung unterwegs“** – Zahlart im Abo. „Zahlung unterwegs“ heißt: Eine Lastschrift läuft noch, bei Lastschrift steht erst einige Werktage nach dem Einzug fest, ob sie geklappt hat. → Konto 7.2, 7.3; Dash 18
+
+**Lieferadresse / „Deliver to“ / US-PLZ** – Bei US-Konten muss amazon.com im Arbeitsprofil an eine US-Adresse liefern (bei Amazon oben links unter „Deliver to“ eine US-Postleitzahl) und Preise in Dollar zeigen („Language & Currency“ → USD). Sonst halten Lister und Tracker an. → Konto 21.3, Meldungen 24.1
 
 **Lieferant / Supplier** – Auswahl „Lieferant“ im Tracker (früher „Supplier:“); immer „Amazon“ wählen („Keiner“ führt zu „Skipped“). → Tracker 6.1
 
@@ -312,11 +320,11 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 ## M
 
-**Marke / Unbranded / Markenlos** – Der Browser-Lister trägt als Marke immer „Unbranded“ ein. Für den CSV-Lister gibt es „Markenlos listen“ (Einstellungen → Reiter „Produkt-Filter“ → Karte „Beim Listen“, Standard an). → Listen 25, Einst 7.4, Übersicht/CSV B10
+**Marke / Unbranded / Markenlos** – Der Browser-Lister trägt als Marke immer „Unbranded“ ein. Für den CSV-Lister gibt es „Markenlos listen“ (Einstellungen → Reiter „Produkt-Filter“ → Karte „Beim Listen“, Standard an); bei US-Konten schreibt er dann „Unbranded“ statt „Markenlos“. → Listen 25, Einst 7.4, Übersicht/CSV B10, B21
 
 **Max Price / Min Price / Höchstpreis / Mindestpreis** – **früher** „Min Price (AutoList):“ / „Max Price (AutoList):“ im Popup bzw. „Minimum Price (€)“ / „Maximum Price (€)“. Heute „Preis ab“ / „Preis bis“, siehe dort.
 
-**Mehrwertsteuer (im Angebot)** – „Mehrwertsteuer im Angebot angeben“ und „Mehrwertsteuersatz“ (Reiter „eBay & Rahmenbedingungen“, Karte „Beim Einstellen“). Nicht verwechseln mit der Umsatzsteuer auf das Abo. → Einst 11.3, 11.4
+**Mehrwertsteuer (im Angebot)** – „Mehrwertsteuer im Angebot angeben“ und „Mehrwertsteuersatz“ (Reiter „eBay & Rahmenbedingungen“, Karte „Beim Einstellen“). Nicht verwechseln mit der Umsatzsteuer auf das Abo. Bei US-Konten ausgeblendet und ohne Wirkung. → Einst 11.3, 11.4
 
 **Mindestversion** – Der Betreiber kann eine Mindestversion festlegen; ältere Versionen können sich nicht mehr anmelden („Deine Version der Extension ist veraltet …“). Welche Version das gerade ist, weiß die Hilfe nicht sicher. Das Update-Programm funktioniert trotzdem. → Konto 15, Dash 9.8
 
@@ -330,13 +338,13 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 ## N
 
-**Neu: Sonstige** – eBay-Zustand „Neu: Sonstige (siehe Artikelbeschreibung)“. Einstellungen → Reiter „Preise & Listing“ → Karte „Preise“: „Als „Neu: Sonstige“ listen (Standard)“ und „NUR „Neu: Sonstige“ listen“; Text im Reiter „eBay & Rahmenbedingungen“ → Karte „Neu: Sonstige“ → „Zustandsbeschreibung“. Die frühere zweite Preistafel „Eigene Preise für „Neu: Sonstige““ gibt es nicht mehr. → Einst 5.6, 11.5; Listen 16
+**Neu: Sonstige** – eBay-Zustand „Neu: Sonstige (siehe Artikelbeschreibung)“. Einstellungen → Reiter „Preise & Listing“ → Karte „Preise“: „Als „Neu: Sonstige“ listen (Standard)“ und „NUR „Neu: Sonstige“ listen“; Text im Reiter „eBay & Rahmenbedingungen“ → Karte „Neu: Sonstige“ → „Zustandsbeschreibung“. Die frühere zweite Preistafel „Eigene Preise für „Neu: Sonstige““ gibt es nicht mehr. Bei US-Konten gibt es „Neu: Sonstige“ nicht: Schalter, Haken und Karte sind ausgeblendet, gelistet wird immer „Neu“. → Einst 5.6, 11.5; Listen 16, 29
 
 **Neu in Version 46.0** – Abschnitt am Ende jeder Referenzdatei mit dem, was Kunden der alten Version jetzt anders finden. → FAQ 1
 
 **None / Keine** – Auswahlwert bei „Domain“ (heute „Keine“), „eBay-Seite“ („Keine“) und „Lieferant“ („Keiner“). Fast immer falsch; dein Land bzw. „Amazon“ wählen. → Einst 6.1, Tracker 6.1, 6.2
 
-**Notbremse / „⛔ Notbremse“** – Schutz im Tracker: Gelten 200 Artikel hintereinander als nicht kaufbar oder haben von mindestens 200 bewerteten Artikeln mehr als 70 % kein „Success“, hält der Lauf an und lädt nichts hoch. → Tracker 16.2
+**Notbremse / „⛔ Notbremse“** – Schutz im Tracker: Gelten 200 Artikel hintereinander als nicht kaufbar oder haben von mindestens 200 bewerteten Artikeln mehr als 70 % kein „Success“, hält der Lauf an und lädt nichts hoch. Bei US-Konten außerdem sofort, wenn amazon.com keine US-Lieferadresse oder keine Dollar-Preise zeigt. → Tracker 16.2, 28
 
 ---
 
@@ -373,7 +381,7 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Preisstaffel / Variable Preise / Preisspanne / Preis-Range** – „Variable Preise (nach Preisspanne)“ in der Karte „Preise“ (früher „Variable Preise (nach Preis-Range):“) mit dem Knopf „Regel“: je nach Amazon-Preis andere Aufschläge. → Einst 5.5, Listen 15.1
 
-**Prime** – Der Tracker prüft, ob Amazon versendet bzw. Prime erkannt wird. Beim Browser-Lister geht es um den Versand durch Amazon („Nur FBA“). → Tracker 9.2, Listen 9.1
+**Prime** – Der Tracker prüft, ob Amazon versendet bzw. Prime erkannt wird. Beim Browser-Lister geht es um den Versand durch Amazon („Nur FBA“). Bei US-Konten geht Cash Lister davon aus, dass du auf amazon.com mit Prime einkaufst; danach richtet sich dort die Prüfung auf kostenlosen Versand. → Tracker 9.2, Listen 9.1, 29; Konto 21.3
 
 **Produkte aus** – Auswahl im Browser-Lister: „Produkt-Datenbank“ (Standard) oder „Konkurrenz-Scanner“. → Listen 5.1
 
@@ -417,7 +425,9 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Schedule Listing Time / geplantes Einstellen** – **früher** im Popup (Uhrzeit, zu der eBay das Angebot startet). Gibt es seit 46.0 nicht mehr; Angebote gehen sofort online. Zum Verteilen über den Tag gibt es die **Zeitschaltung**. → Listen 5.13, 25
 
-**Seitenleiste** – die Leiste links auf jeder Seite von Cash Lister: oben „Cash Lister“, Gruppe „Arbeiten“ („Dashboard“, „Produkt-Datenbank“, „CSV-Lister“, „Browser-Lister“, „Tracker“), „Auswerten“ („Verkaufs-Übersicht“, „Konkurrenz-Scanner“), „System“ („Einstellungen“), unten Server-Stand und Versionsnummer. Ohne Anmeldung sind die Module grau. Im schmalen Fenster steht sie oben, Server-Stand und Version sind dann ausgeblendet. → Dash 4, Konto 4
+**Schlechteste beenden / Traffic-Bericht** – Reiter bzw. Bericht in neueren Versionen der Verkaufs-Übersicht. Diese Hilfe beschreibt sie nicht im Einzelnen; belegt ist nur, dass beides für US-Konten (ebay.com) noch nicht geht. Sonst an den Betreiber verweisen. → Übersicht/CSV A13
+
+**Seitenleiste** – die Leiste links auf jeder Seite von Cash Lister: oben „Cash Lister“, Gruppe „Arbeiten“ („Dashboard“, „Produkt-Datenbank“, „CSV-Lister“, „Browser-Lister“, „Tracker“), „Auswerten“ („Verkaufs-Übersicht“, „Konkurrenz-Scanner“), „System“ („Einstellungen“), unten Server-Stand, in neueren Versionen „Marktplatz: …“ und die Versionsnummer. Ohne Anmeldung sind die Module grau. Im schmalen Fenster steht sie oben, Server-Stand und Version sind dann ausgeblendet. → Dash 4, Konto 4
 
 **Seller Hub** – eBays Verkäuferbereich. Dort liegen die Berichte (Downloads) und Upload-Ergebnisse. → Tracker 14, Übersicht/CSV A2, B13
 
@@ -437,7 +447,7 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 
 **Sperrwörter** – siehe **Blacklist** (eigene Liste) und **Wortfilter** (eingebaut).
 
-**Spielzeug-Warnhinweis** – Hinweis in der Beschreibung, wenn die KI ein Produkt als Spielzeug einstuft, unsicher ist oder keine Antwort kommt. Nicht abschaltbar; mit `_SPIELZEUG_WARNUNG_` in der Vorlage bestimmst du, wo er steht. → Listen 11.3, Einst 14.2
+**Spielzeug-Warnhinweis** – Hinweis in der Beschreibung, wenn die KI ein Produkt als Spielzeug einstuft, unsicher ist oder keine Antwort kommt. Nicht abschaltbar; mit `_SPIELZEUG_WARNUNG_` in der Vorlage bestimmst du, wo er steht. Bei US-Konten gibt es ihn nicht. → Listen 11.3, 29; Einst 14.2
 
 **Standard-List (0.2) / Basic-List / „Ohne KI starten“** – **früher** Start ohne KI-Titel. Gibt es seit 46.0 nicht mehr; der Titel kommt bei Produkten aus der Produkt-Datenbank immer von der KI. → Listen 5.6, 27
 
@@ -476,6 +486,8 @@ Die Zahlen hinter dem Kürzel sind Abschnittsnummern der Datei (z. B. „Konto 5
 **Upload (zu eBay)** – Tracker: Preis- und Mengenänderungen als Datei bei eBay hochladen, automatisch nach jedem vollständigen Lauf. → Tracker 12. CSV-Lister: Angebote als Datei hochladen. → Übersicht/CSV B13
 
 **Upload-Einstellungen** – Knopf und Fenster im Tracker (früher „Settings“ / „Export Settings“): „Bestand aktualisieren“, „Preis aktualisieren“, „Ausverkaufte / fehlgeschlagene Artikel“, „Feste Menge“, „Vorschau (erste 3 Artikel)“, „Einstellungen speichern“. → Tracker 11
+
+**US-Konto / USA / amazon.com / ebay.com** – ein Zugang mit dem Land USA: Produkte von amazon.com werden auf ebay.com gelistet und abgeglichen. Siehe **Land**. Alles, was dabei anders ist, steht gesammelt in Konto 21; Meldungen dazu in Meldungen 24. → Konto 21
 
 ---
 

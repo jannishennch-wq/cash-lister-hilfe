@@ -29,6 +29,7 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 21. [Probleme und Lösungen (bereichsübergreifend)](#21-probleme-und-lösungen-bereichsübergreifend)
 22. [Was diese Datei nicht sicher weiß](#22-was-diese-datei-nicht-sicher-weiß)
 23. [Neu in Version 46.0](#23-neu-in-version-460)
+24. [Meldungen bei US-Konten (amazon.com → ebay.com)](#24-meldungen-bei-us-konten-amazoncom--ebaycom)
 
 ---
 
@@ -65,6 +66,7 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Amazon zeigt ein Captcha …“ (⛔, Grabber) | 12.2 |
 | „Amazon hat deine IP … vorübergehend gesperrt.“ | 15.4 |
 | „Amazon-Preis zu hoch / zu niedrig …“ | 10.2 |
+| „amazon.com liefert nicht an eine US-Adresse …“ / „amazon.com zeigt (die) Preise in Euro …“ (US-Konten) | 24 |
 | „Amazon: kein Angebot/Versender …“ | 17.4 |
 | „Angebot eingestellt!“ (Tab-Titel) | 11.1 |
 | „Anmeldung abgelehnt (401) …“ | 8.2 |
@@ -85,10 +87,18 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Bitte oben eintragen, wie viele Angebote entstehen sollen.“ | 9.1 |
 | „Bitte zuerst anmelden – das geht im Dashboard.“ | 13.1 |
 | „Bitte zuerst in Cash Lister anmelden – nichts importiert.“ (❌) | 12.2 |
+| „Browser-Lister angehalten: amazon.com …“ (US-Konten) | 24 |
 | „Browser-Lister beendet: …“ | 9.2, 10.1 |
 | Captcha / Sicherheitsabfrage | 12.2, 15.4, 17.5, 21 |
 | „Claims-Server nicht erreichbar …“ / „Der Claims-Server lehnt die Anfrage ab …“ | 13.1, 13.2, 12.2 |
 | „Das ist keine Einstellungsdatei.“ | 4.3 |
+| „Das Land wurde geändert, jetzt: …“ / „Der geladene Angebotsbericht gehört zu …“ / „Der angefangene Lauf gehört zu …“ (Tracker) | 24 |
+| „Dein Konto ist inzwischen auf … eingestellt …“ (Verkaufs-Übersicht) | 24 |
+| „Dein Zugang ist auf … eingestellt – diese Seite ist …“ (⛔, Grabber) | 24 |
+| „Der Link zeigt auf …, dieser Zugang ist auf … eingestellt – Scan nicht gestartet. …“ | 24 |
+| „Der Server führt diesen Zugang für … – Lauf nicht gestartet. …“ (CSV-Lister) | 24 |
+| „Die Datei ist für … gebaut, dieser Zugang ist jetzt auf … eingestellt – nicht hochgeladen.“ | 24 |
+| „Die gespeicherten Berichte stammen von …“ (Verkaufs-Übersicht) | 24 |
 | „Datei ist leer.“ | 14.3 |
 | „Dauerbetrieb …“ | 15.7 |
 | „Datenbank geleert.“ | 13.3 |
@@ -123,6 +133,7 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Fertig – … neue Treffer bei … Produkten …“ (Konkurrenz-Scanner) | 14.1 |
 | „Frage den Server …“ | 8.4 |
 | „Für den Tracker brauchst du die Ultimate-Mitgliedschaft.“ | 15.1 |
+| „Für ebay.com kann Cash Lister … noch nicht lesen …“ | 24 |
 | „Gestoppt.“ (Konkurrenz-Scanner) | 14.1 |
 | „Heute noch … von …“ / „Tageskontingent …“ | 17.2 |
 | „Hinweis“ (Spalte „Status“ im Statusbericht) | 10.1 |
@@ -138,6 +149,8 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Keine Server-Adresse hinterlegt …“ | 4.2, 8.2 |
 | „Keine Sheets hinterlegt.“ | 13.4 |
 | „Keine Zeilen zum Verarbeiten – lade zuerst einen Angebotsbericht.“ | 15.1 |
+| „Kein Angebot im Bericht gehört zu … – in der Spalte „Listing site“ steht: …“ (Tracker) | 24 |
+| „Land: …“ (Tracker, bei „eBay-Seite“) / „Land passt nicht“ (Tab-Titel) | 24 |
 | „Keins der … Produkte wird von Amazon verkauft …“ | 12.2 |
 | „Kein chinesischer Verkäufer“ | 10.2 |
 | „Keine GPSR-Angaben gefunden“ | 10.2 |
@@ -168,10 +181,12 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Nicht möglich: …“ | 8.4 |
 | „Nicht von Amazon versendet (Versand: …)“ | 10.2 |
 | „Nichts gefunden – alle Kacheln von den Filtern ausgeschlossen?“ | 12.2 |
+| „Nichts übernommen: … gehören zu amazon.…“ (Konkurrenz-Scanner, Import) | 24 |
 | „Nichts importiert – …“ | 13.2, 12.2 |
 | „Nichts markiert.“ | 16 |
 | „Noch kein Abo eingerichtet …“ | 7 |
-| Notbremse („⛔ Notbremse: …“) | 15.5 |
+| Notbremse („⛔ Notbremse: …“) | 15.5; bei „⛔ Notbremse: amazon.com …“ 24 |
+| „nur eBay-Motors-Kategorien vorgeschlagen …“ (CSV-Lister) | 24 |
 | „Nur teilweise importiert – …“ | 13.2, 12.2 |
 | „OK – angemeldet als …“ | 8.2 |
 | „OpenAI …“ | 18 |
@@ -181,6 +196,7 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Produkt hat eine Mindestbestellmenge“ | 10.2 |
 | „Produkt hat keinen kostenlosen Versand“ / „Produkt ist gebraucht“ | 10.2 |
 | „Produkt ist nicht auf Lager“ / „Produkt wird international versendet“ | 10.2 |
+| „Produkt ist nicht auf Lager (Lagertext nicht erkannt: …)“ (US-Konten) | 24 |
 | „Produkt ist schon gelistet (Duplikat)“ | 10.2 |
 | „Produkt-Datenbank auf dem Server noch nicht bereit …“ / „(Produkt-Datenbank noch nicht bereit)“ | 13.2, 9.2, 10.1 |
 | „Produkt-Datenbank nicht abrufbar: …“ | 9.1 |
@@ -210,12 +226,14 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Ungültige Einstellungsdatei.“ | 8.3 |
 | „Unknown error“ (Tracker) | 15.3 |
 | „Upload zu eBay fehlgeschlagen: …“ | 15.6 |
+| „Upload zu eBay übersprungen: das Land wurde während des Laufs geändert.“ | 24 |
 | „Upload nicht gelungen: …“ / „Upload-Ergebnis unklar: …“ (CSV-Lister) | 17.3 |
 | „verfügbar“ (Browser-Lister) | 9.2 |
 | „Verlauf gelöscht.“ | 16 |
 | „Verbindung wird geprüft …“ (Seitenleiste) | 5 |
 | „Versender auf der Produktseite nicht erkennbar“ | 10.2 |
 | „WARNUNG! …“ (Tab-Titel) | 11.1, 11.2 |
+| „WARNUNG! KEINE US-LIEFERADRESSE BEI AMAZON - …“ / „WARNUNG! AMAZON ZEIGT EURO STATT DOLLAR - …“ (Tab-Titel) | 24 |
 | „Willkommen bei Cash Lister“ (Dashboard) | 4.1 |
 | „Wirklich ALLE Produkte aus der Datenbank löschen?“ | 13.3 |
 | „Wörter: …“ | 8.1 |
@@ -228,8 +246,9 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „Zugang abgeschaltet“ / „Zugang abgeschaltet – bitte beim Betreiber melden. …“ | 4.1, 5, 9.2 |
 | „Zugang ist abgeschaltet (403).“ | 8.2 |
 | „Zustand nicht wählbar: Kachel „Neu mit Etikett“ nicht gefunden“ | 10.4 |
+| „Zustand nicht wählbar: keine passende Zustands-Kachel gefunden (gesucht: …)“ (neuere Versionen) | 24 |
 | „✅ … neu in der Datenbank …“ | 12.2 |
-| „✅ … hinzugefügt …“ | 13.2 |
+| „✅ … hinzugefügt …“ / „⚠️ … hinzugefügt …, … Links gehören zu …“ | 13.2; zweite Form 24 |
 | „✅ Produkt-Vergabe abgeglichen: …“ | 15.9 |
 | „✅ Sperrbegriffe aus den Artikelmerkmalen entfernt“ (Tab-Titel) | 11.1 |
 | „⚠ Server nicht erreichbar – Lister pausiert …“ | 9.2 |
@@ -237,6 +256,7 @@ Hier stehen alle Meldungen, die du in Cash Lister sehen kannst: Fenster mit „O
 | „⚠️ BLACKLIST-WORT GEFUNDEN: …“ (Tab-Titel) | 11.2 |
 | „😴 Schläft – Kontingent erreicht …“ / „⏱ Zeitschaltung: …“ | 9.2 |
 | „⛔ Tracker angehalten – … % ohne Ergebnis“ (Tab-Titel) | 15.5 |
+| „⛔ Tracker angehalten – Land passt nicht“ (Tab-Titel) | 24 |
 
 ---
 
@@ -1352,3 +1372,56 @@ Hier steht nur, was sich bei den **Meldungen** geändert hat. Änderungen an Kn�
 - **Konkurrenz-Scanner:** „Abgebrochen.“ heißt jetzt „Gestoppt.“ (Knopf „Stoppen“), die Funde bis dahin bleiben.
 - **CSV-Lister für alle:** Er braucht keinen Zugangscode mehr. Der Hinweis „Dieses Modul ist noch im Test“ mit Codefeld erscheint nicht mehr. Läuft der Browser-Lister gleichzeitig, ist das kein Problem mehr.
 - **Mindestversion:** Unverändert gilt: Versionen unter der Mindestversion können sich nicht anmelden („Deine Version der Extension ist veraltet …“). Nach jedem Update Chrome komplett neu starten bzw. den Hintergrunddienst aktualisieren.
+
+---
+
+## 24. Meldungen bei US-Konten (amazon.com → ebay.com)
+
+Diese Meldungen gibt es erst in neueren Versionen (unten in der Seitenleiste steht „Marktplatz: …“). Die meisten kommen nur bei US-Konten. Einige (Landwechsel, Links der anderen Amazon-Seite) können auch bei deutschen Konten kommen – dann mit vertauschten Ländern. Überblick über US-Konten: `konto-und-installation.md`, Abschnitt 21.
+
+### 24.1 amazon.com zeigt keine US-Lieferadresse oder keine Dollar-Preise
+
+Die Ursache ist immer dieselbe: In diesem Chrome-Profil zeigt amazon.com keine Lieferadresse in den USA oder Preise in Euro bzw. einer anderen fremden Währung. Das liegt am Profil, nicht am Produkt. Kein Produkt wird deswegen aus der Produkt-Datenbank genommen, kein Angebot auf 0 gesetzt.
+
+**Was tun:** bei Amazon oben links unter „Deliver to“ eine US-Postleitzahl einstellen bzw. unter „Language & Currency“ die Währung USD, eine Produktseite auf amazon.com öffnen und prüfen, dann neu starten.
+
+| Meldung | Wo | Was passiert |
+|---|---|---|
+| „WARNUNG! KEINE US-LIEFERADRESSE BEI AMAZON - …“ / „WARNUNG! AMAZON ZEIGT EURO STATT DOLLAR - …“ | Tab-Titel der Amazon-Seite, die ein Lister gerade prüft | Das Produkt wird nicht gelistet, der Lauf hält an (siehe die nächsten Zeilen). |
+| „Browser-Lister angehalten: amazon.com liefert nicht an eine US-Adresse (Lieferort: „…“) – im Lister-Profil bei Amazon oben links unter „Deliver to“ eine US-PLZ einstellen. Danach neu starten.“ bzw. „Browser-Lister angehalten: amazon.com zeigt Preise in Euro statt Dollar – … Danach neu starten.“ | Browser-Lister | Lauf angehalten. Das Produkt zählt nicht als fehlgeschlagen, steht im Statusbericht mit „Hinweis“ und geht zurück in die Produkt-Datenbank (ein Fund des Konkurrenz-Scanners zurück zu den Funden). |
+| „amazon.com liefert nicht an eine US-Adresse …“ / „amazon.com zeigt Preise in Euro statt Dollar …“ (in der roten Box) | CSV-Lister | Lauf angehalten wie bei einem technischen Fehler; das Produkt bleibt in der Produkt-Datenbank. |
+| „⛔ Notbremse: amazon.com liefert nicht an eine US-Adresse (Lieferort: „…“) – im Tracker-Profil bei Amazon oben links unter „Deliver to“ eine US-PLZ einstellen. Lauf angehalten, nichts hochgeladen.“ bzw. „⛔ Notbremse: amazon.com zeigt Preise in Euro statt Dollar – im Tracker-Profil bei Amazon unter „Language & Currency“ die Währung USD einstellen. Lauf angehalten, nichts hochgeladen.“ | Tracker (Tab-Titel „⛔ Tracker angehalten – Land passt nicht“) | Notbremse schon beim ersten betroffenen Artikel. Zeilen, deren Status mit „ERROR_LAND“ beginnt (davor kann „Error: “ stehen), gelten als vorübergehend und werden beim nächsten „Lauf starten“ noch einmal geprüft. |
+| „amazon.com zeigt die Preise in Euro statt Dollar („…“) – Scan gestoppt. Bei Amazon unter „Language & Currency“ die Währung USD und unter „Deliver to“ eine US-PLZ einstellen, dann neu starten.“ | Konkurrenz-Scanner | Scan gestoppt, die Funde bis dahin bleiben. |
+
+Statt „Euro“ kann jeweils „einer fremden Währung“ stehen. Bleibt die Meldung, obwohl Lieferadresse und Dollar-Preise bei Amazon stimmen: Screenshot der Amazon-Seite und der Meldung an den Betreiber.
+
+### 24.2 Listen, Grabber, Produkt-Datenbank und Konkurrenz-Scanner
+
+| Meldung | Wo | Bedeutung und was tun |
+|---|---|---|
+| „Produkt ist nicht auf Lager (Lagertext nicht erkannt: „…“)“ | Statusbericht des Browser-Listers | Den Verfügbarkeitstext auf amazon.com kennt die Extension nicht; das Produkt wird wie „nicht auf Lager“ übersprungen. Kommt das bei eindeutig lieferbaren Produkten öfter vor: den Text aus den Anführungszeichen an den Betreiber schicken. |
+| „Zustand nicht wählbar: keine passende Zustands-Kachel gefunden (gesucht: „new with tags“, „new with box“)“ | Statusbericht des Browser-Listers | eBay zeigt Zustands-Kacheln (z. B. bei Mode), aber keine der gesuchten; das Produkt wird nicht gelistet. Bei deutschen Konten steht in neueren Versionen dieselbe Meldung mit „(gesucht: „neu mit etikett“)“. Häuft es sich: Betreiber fragen. |
+| „nur eBay-Motors-Kategorien vorgeschlagen (…) – zurückgestellt; schlägt eBay im nächsten Lauf wieder nur eBay Motors vor, wird es aussortiert“ | CSV-Lister, Tabelle „Produkte dieses Laufs“ | eBay hat für den Titel nur Kategorien von eBay Motors vorgeschlagen. Das Produkt bleibt in der Produkt-Datenbank und kommt im nächsten Lauf wieder dran. Nichts zu tun. |
+| „nur eBay-Motors-Kategorien vorgeschlagen (…) (auch schon in einem früheren Lauf)“ | CSV-Lister | Zum zweiten Mal nur eBay Motors: Das Produkt ist aussortiert und hat die Produkt-Datenbank verlassen. |
+| „⛔ Dein Zugang ist auf amazon.com eingestellt – diese Seite ist amazon.de.“ (auf dem Knopf, bei „Ganzer Shop“ mit „Von dieser Seite wird nichts übernommen.“) | Grabber auf Amazon-Suchseiten | Die Seite gehört zur Amazon-Seite des anderen Landes; von dort wird nichts übernommen. Auf der Amazon-Seite deines Landes suchen. |
+| „⚠️ … hinzugefügt …, … Links gehören zu amazon.de – nicht aufgenommen (dein Zugang ist auf amazon.com eingestellt).“ (bei einem Link: „… Link gehört zu …“) | Produkt-Datenbank, „Links hinzufügen“ | Diese Links gehören zur Amazon-Seite des anderen Landes und wurden nicht übernommen, die übrigen schon. Links von der Amazon-Seite deines Landes einfügen. |
+| „· … von amazon.de nicht übernommen (dein Zugang: amazon.com)“ | Grabber, Meldung nach dem Übernehmen | wie die Zeile darüber |
+| „Der Link zeigt auf ebay.de, dieser Zugang ist auf ebay.com (USA) eingestellt – Scan nicht gestartet. Bitte den Link zur Verkäufer-Seite auf ebay.com einfügen.“ | Konkurrenz-Scanner | Der eingefügte Verkäufer-Link gehört nicht zu deinem Land. Den Link der Verkäufer-Seite auf ebay.com einfügen. |
+| „Nichts übernommen: … gehören zu amazon.de, dieser Zugang ist auf amazon.com eingestellt.“ / „… von … übernommen, … gehören zu amazon.de – nicht übernommen“ | Konkurrenz-Scanner, „Importieren (CSV)“ | Zeilen eines anderen Landes werden nicht importiert. Nur Dateien deines Landes importieren. |
+
+### 24.3 Tracker, CSV-Lister und Verkaufs-Übersicht: anderes Land
+
+| Meldung | Wo | Bedeutung und was tun |
+|---|---|---|
+| „Land: USA“ / „Land: Deutschland“ | Tracker, Karte „Filter“, bei „eBay-Seite“ | Nur Anzeige: das Land deines Zugangs. Keine Auswahl. |
+| „Kein Angebot im Bericht gehört zu USA – in der Spalte „Listing site“ steht: … Es wird nichts geprüft.“ | Tracker | Der geladene Bericht enthält keine Angebote deines Landes. Mit „Angebote von eBay laden“ den Bericht von ebay.com holen. |
+| „Das Land wurde geändert, jetzt: USA. Lauf angehalten. Bitte den Angebotsbericht neu laden.“ (ohne „Lauf angehalten“, wenn gerade nichts lief) | Tracker | Das Land deines Zugangs hat sich geändert. „Angebote von eBay laden“, dann „Lauf starten“. |
+| „Der geladene Angebotsbericht gehört zu …, eingestellt ist … – bitte den Bericht neu laden.“ / „Der angefangene Lauf gehört zu …, eingestellt ist … – bitte den Angebotsbericht neu laden.“ | Tracker, beim Klick auf „Lauf starten“ | Bericht bzw. Lauf stammt vom vorherigen Land. Bericht neu laden, dann starten. |
+| „Upload zu eBay übersprungen: das Land wurde während des Laufs geändert.“ | Tracker | Es wurde nichts hochgeladen, weil für das vorherige Land geprüft wurde. Bericht neu laden, neuer Lauf. |
+| „Die Datei ist für ebay.de gebaut, dieser Zugang ist jetzt auf ebay.com eingestellt – nicht hochgeladen.“ | CSV-Lister | Die fertige Datei gehört zum vorherigen Land und wurde nicht hochgeladen. Es geht weiter wie bei anderen nicht gelungenen Uploads (`produktuebersicht-und-csv-lister.md`, B13). |
+| „… wartende(s) Produkt(e) stammen aus einem Lauf für ebay.de, dieser Zugang ist jetzt auf ebay.com eingestellt – nicht abgeholt. …“ | CSV-Lister, „Ergebnisse bei eBay abholen“ | Wie in der Meldung beschrieben: das Ergebnis im Seller Hub des anderen Landes prüfen; wurde die Datei nie hochgeladen, „Wartende vergessen“. |
+| „Der Server führt diesen Zugang für ebay.com, die Extension ist auf ebay.de eingestellt – Lauf nicht gestartet. Bitte das Dashboard neu laden oder neu anmelden, damit die Extension das Land des Zugangs übernimmt.“ | CSV-Lister, beim Start | Die Extension kennt das neue Land deines Zugangs noch nicht. Dashboard neu laden oder ab- und wieder anmelden. |
+| Andere Meldungen beim Start, die mit „Lauf nicht gestartet. Bitte melden.“ enden (z. B. „Kategorie-Baum passt nicht: …“) | CSV-Lister | Liegt nicht an dir. Text kopieren und dem Betreiber schicken. |
+| „Für ebay.com kann Cash Lister den Traffic-Bericht noch nicht lesen – dafür fehlt eine echte Beispieldatei. Bitte beim Betreiber melden.“ (auch „… Traffic-Berichte noch nicht lesen …“) | Verkaufs-Übersicht (Traffic-Bericht, Reiter „Schlechteste beenden“, nicht erkannte Datei) | Traffic-Bericht und „Schlechteste beenden“ gehen für ebay.com noch nicht. Angebots- und Bestellbericht funktionieren. Bei Fragen an den Betreiber. |
+| Fenster „Die gespeicherten Berichte stammen von ebay.de, dein Konto ist auf ebay.com eingestellt – das ist ein anderer Shop. … Trotzdem einlesen?“ | Verkaufs-Übersicht | „OK“ ersetzt den gespeicherten Verlauf von ebay.de (es wird immer nur ein Shop gespeichert), „Abbrechen“ behält ihn. |
+| „Dein Konto ist inzwischen auf ebay.com eingestellt, diese Seite noch auf ebay.de – bitte die Seite neu laden.“ | Verkaufs-Übersicht | Das Land wurde geändert, während die Seite offen war. Seite neu laden. |

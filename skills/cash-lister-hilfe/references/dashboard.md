@@ -189,6 +189,7 @@ Was die Zeilen bedeuten:
 
 - **„Produkt-Vergabe“** ist die Funktion, die verhindert, dass zwei Kunden von Cash Lister dasselbe Amazon-Produkt listen. Sie braucht Anmeldung und Server. Mehr dazu in `listen-auf-ebay.md` und `produkte-finden-und-datenbank.md`.
 - **„Lister nehmen keine Produkte“** heißt: Solange der Server nicht antwortet, nehmen Browser-Lister und CSV-Lister keine neuen Produkte aus der Produkt-Datenbank. Der Browser-Lister wartet und macht von selbst weiter, sobald der Server wieder antwortet.
+- **„Marktplatz: …“** (nur in neueren Versionen, als weitere kleine Zeile): das Land deines Zugangs – „Marktplatz: amazon.de → ebay.de“ oder, bei einem US-Konto, „Marktplatz: amazon.com → ebay.com“. Das Land legt der Betreiber an deinem Zugang fest. Was bei US-Konten anders ist, steht in `konto-und-installation.md`, Abschnitt 21.
 
 Woher die Leiste das weiß: Die Extension prüft regelmäßig im Hintergrund, beim Chrome-Start und bei jedem Öffnen oder Neuladen des Dashboards, ob deine Anmeldung noch gilt. „Server nicht erreicht“ erscheint,
 

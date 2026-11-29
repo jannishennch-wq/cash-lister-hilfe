@@ -34,6 +34,7 @@ Zahlen hinter dem Kürzel sind Abschnittsnummern (z. B. „Konto 5.8“).
 10. [Tracker](#10-tracker) (Fragen 93–102)
 11. [Weitere Module](#11-weitere-module) (Fragen 103–107)
 12. [Wenn nichts mehr hilft](#12-wenn-nichts-mehr-hilft) (Frage 108)
+13. [US-Konten (amazon.com → ebay.com)](#13-us-konten-amazoncom--ebaycom) (Fragen 109–118)
 
 ---
 
@@ -552,3 +553,49 @@ Ein weiterer Rechner mit Cash Lister (z. B. ein gemieteter Server), auf dem Trac
 
 Die Kontaktangaben des Betreibers stehen auch im Impressum auf https://cash-lister.de.
 → Meldungen 21 („Eine Meldung ist hier nicht aufgeführt“), Konto 18
+
+---
+
+## 13. US-Konten (amazon.com → ebay.com)
+
+Gilt nur für neuere Versionen: Unten in der Seitenleiste steht dann eine Zeile „Marktplatz: …“.
+
+**109. Kann ich mit Cash Lister auf amazon.com einkaufen und auf ebay.com verkaufen?**
+Ja, mit einem **US-Konto**. Das Land gehört zu deinem Zugang und wird vom Betreiber festgelegt. Unten in der Seitenleiste steht dann „Marktplatz: amazon.com → ebay.com“. Ob und wie du einen US-Zugang bekommst, klärt der Betreiber.
+→ Konto 21
+
+**110. Wie stelle ich in den Einstellungen auf USA um?**
+Selbst gar nicht: Bist du angemeldet, ist das Feld „Land“ (früher „Domain“) nur eine Anzeige mit dem Hinweis „Wird über deinen Zugang festgelegt“. Umstellen kann es nur der Betreiber. Danach übernimmt die Extension das Land von selbst. Zeigt die Seitenleiste noch das alte Land, das Dashboard neu laden oder ab- und wieder anmelden.
+→ Konto 21.2, Einst 6.1
+
+**111. Was muss ich bei Amazon und eBay einstellen?**
+Im Chrome-Profil, in dem Lister und Tracker laufen: bei amazon.com angemeldet, oben links unter „Deliver to“ eine US-Postleitzahl, unter „Language & Currency“ die Währung USD. Cash Lister geht davon aus, dass du mit Prime einkaufst. Außerdem im selben Profil bei ebay.com angemeldet sein.
+→ Konto 21.3
+
+**112. Lister oder Tracker halten sofort an: „amazon.com liefert nicht an eine US-Adresse …“ bzw. „… zeigt Preise in Euro statt Dollar …“ (im Tracker als Notbremse).**
+amazon.com zeigt in diesem Chrome-Profil keine US-Lieferadresse oder keine Dollar-Preise. Lieferadresse bzw. Währung bei Amazon einstellen, eine Produktseite auf amazon.com zur Kontrolle öffnen, dann neu starten. Deswegen wird kein Produkt aus der Produkt-Datenbank genommen und kein Angebot auf 0 gesetzt.
+→ Meldungen 24.1, Tracker 28, Listen 29
+
+**113. Wo sind Mehrwertsteuer, GPSR und „Neu: Sonstige“ in den Einstellungen hin?**
+Bei US-Konten sind diese Einstellungen ausgeblendet. Auf ebay.com listet Cash Lister immer im Zustand „Neu“, ohne Mehrwertsteuer-Angabe und ohne GPSR-Angaben. Was du dort früher eingestellt hattest, bleibt gespeichert und gilt wieder, sobald dein Zugang auf Deutschland steht.
+→ Einst 6.1
+
+**114. In den Einstellungen steht „$“ statt „€“. Rechnet Cash Lister Euro in Dollar um?**
+Nein. Bei US-Konten sind alle Beträge Dollar: Aufschläge, Preisregeln und die Preisgrenzen „Preis ab“/„Preis bis“. Umgerechnet wird nichts.
+→ Konto 21.4
+
+**115. Meine amazon.de-Links landen nicht in der Produkt-Datenbank.**
+Bei einem US-Konto nimmt die Produkt-Datenbank nur Produkte von amazon.com an. Links von amazon.de werden mit „… gehören zu amazon.de – nicht aufgenommen …“ abgewiesen, und auf amazon.de-Suchseiten ist der Knopf „→ Datenbank“ gesperrt. Such die Produkte auf amazon.com.
+→ Produkte 17
+
+**116. Kann ich mit einem Zugang in Deutschland und in den USA verkaufen?**
+Nein, jeder Zugang hat genau ein Land. Für beide Länder brauchst du je einen Zugang, am besten mit einem eigenen Chrome-Profil je Land. Ob du einen zweiten Zugang bekommst, klärt der Betreiber.
+→ Konto 21.2
+
+**117. Geht die Verkaufs-Übersicht mit ebay.com?**
+Zum Teil: Angebotsbericht und Bestellbericht von ebay.com funktionieren. Traffic-Bericht und „Schlechteste beenden“ gehen für ebay.com noch nicht. Wann sie kommen, weiß diese Hilfe nicht sicher – frag den Betreiber.
+→ Übersicht/CSV A13
+
+**118. Gibt es Cash Lister auf Englisch? Und was kostet das Abo für ein US-Konto?**
+Die Oberfläche ist auch bei US-Konten deutsch; Titel und Artikelmerkmale schreibt die KI dort aber auf Englisch. Ob es andere Abo-Preise, eine andere Währung oder andere Zahlungsarten für US-Konten gibt, ist hier **nicht sicher belegt** – das klärt der Betreiber.
+→ Konto 21.4, 21.6

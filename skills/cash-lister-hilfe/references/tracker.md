@@ -33,6 +33,7 @@ Der Tracker (früher „CSV Tracker“) prüft deine laufenden eBay-Angebote der
 25. [Was hier nicht sicher belegt ist](#25-was-hier-nicht-sicher-belegt-ist)
 26. [Neu in Version 46.0](#26-neu-in-version-460)
 27. [Neu in Version 46.1 bis 46.3](#27-neu-in-version-461-bis-463)
+28. [Für US-Konten (amazon.com → ebay.com)](#28-für-us-konten-amazoncom--ebaycom)
 
 ---
 
@@ -101,6 +102,8 @@ Ist der Eintrag „Tracker“ in der Seitenleiste oder die Karte im Dashboard **
 | Im Tracker steht bei „**eBay-Seite**“ derselbe Marktplatz. | Danach richtet sich, auf welcher Amazon-Seite geprüft und zu welcher eBay-Seite hochgeladen wird ([Abschnitt 6.2](#6-die-karte-filter)). | Tracker → Karte „Filter“ → „eBay-Seite“ |
 | Deine Preise sind eingestellt **und gespeichert**. | Der Tracker rechnet mit denselben Aufschlägen wie beim Listen ([Abschnitt 10](#10-preise-und-mengen-so-rechnet-der-tracker)). | Einstellungen → Reiter „Preise & Listing“ → Karte „Preise“ |
 | Deine Upload-Einstellungen passen. | Am Ende jedes vollständigen Laufs wird **automatisch** hochgeladen. | Tracker → Knopf „Upload-Einstellungen“ ([Abschnitt 11](#11-das-fenster-upload-einstellungen)) |
+
+**Neuere Versionen** (unten in der Seitenleiste steht „Marktplatz: …“): Die beiden Zeilen zu „Domain“ und „eBay-Seite“ entfallen. Das Land kommt aus deinem Zugang, „eBay-Seite“ zeigt es nur noch an. Bei US-Konten brauchst du im Tracker-Profil außerdem amazon.com mit US-Lieferadresse und Dollar-Preisen und die Anmeldung bei ebay.com ([Abschnitt 28](#28-für-us-konten-amazoncom--ebaycom)).
 
 Den Server von Cash Lister braucht der Tracker nur für den Abgleich der Produkt-Vergabe ([Abschnitt 18](#18-produkt-vergabe-beim-laden-der-angebote)). Zeigt die Seitenleiste „Server nicht erreicht“, prüft der Tracker trotzdem und lädt trotzdem hoch; nur der Vergabe-Abgleich meldet dann einen Fehler.
 
@@ -252,6 +255,8 @@ Die Karte „Filter“ steht unter der Lauf-Karte. Untertitel: „Welche Angebot
 | **Wird gemerkt** | „Amazon“ ja. „Keiner“ gilt nur, solange die Tracker-Seite offen ist: Beim nächsten Öffnen steht wieder „Amazon“. |
 
 ### 6.2 „eBay-Seite“
+
+**Neuere Versionen:** keine Auswahl mehr, sondern nur die Anzeige „Land: Deutschland“ bzw. „Land: USA“ – das Land kommt aus deinem Zugang ([Abschnitt 28](#28-für-us-konten-amazoncom--ebaycom)). Die Tabelle unten beschreibt die Auswahl in älteren Versionen.
 
 | | |
 |---|---|
@@ -825,7 +830,7 @@ Der Tracker arbeitet mit zwei Berichtsseiten aus dem eBay-Verkäufer-Bereich (Se
 - Downloads: Land aus „Domain“ in den Einstellungen (Reiter „Preise & Listing“).
 - Uploads: Land aus „eBay-Seite“ im Tracker (Karte „Filter“).
 
-Beides sollte dasselbe Land sein.
+Beides sollte dasselbe Land sein. In neueren Versionen gilt für beides das Land deines Zugangs – bei US-Konten also ebay.com ([Abschnitt 28](#28-für-us-konten-amazoncom--ebaycom)).
 
 ### 14.2 Bericht selbst holen
 
@@ -956,6 +961,8 @@ Wichtig: Ein Tab-Ladefehler (z. B. Internet kurz weg) zählt hier genauso mit. F
 5. Ist dein Bestand wirklich zu mehr als 70 % nicht lieferbar, löst die Notbremse bei jedem Lauf aus – und nach jedem „Lauf starten“ wieder, sobald erneut 200 Artikel bewertet sind. Hochgeladen wird erst, wenn ein Lauf ohne Notbremse bis zum Ende kommt. **Nicht sicher belegt:** ein bequemerer Weg für diesen Fall – Betreiber fragen.
 
 Bei weniger als 200 bewerteten Artikeln (kleiner Bestand) greift die Notbremse nie.
+
+**US-Konten (amazon.com → ebay.com):** Dort gibt es einen dritten Fall. Zeigt amazon.com keine US-Lieferadresse oder keine Dollar-Preise, zieht der Tracker die Notbremse schon beim ersten betroffenen Artikel ([Abschnitt 28](#28-für-us-konten-amazoncom--ebaycom)).
 
 ### Häufige Fragen
 
@@ -1386,3 +1393,30 @@ Kleine Änderungen nach 46.0 im Tracker:
 
 1. **Kurze Pause je Amazon-Tab.** Nach dem Auslesen bleibt jeder Amazon-Tab noch einen kurzen Moment offen (fest, unter einer Sekunde, nicht einstellbar), bevor er sich schließt ([Abschnitt 7.2](#7-ein-lauf-starten-pausieren-fortsetzen-abbrechen)). Ein Lauf dauert dadurch etwas länger. Das Feld „Pause (s)“, das es nur in Version 46.1 gab, ist seit 46.2 wieder weg; ein dort eingetragener Wert wirkt nicht mehr.
 2. **Zweiter Auslöser der Notbremse.** Die Notbremse hält den Lauf jetzt auch an, wenn 200 Artikel hintereinander als nicht kaufbar gelten, mit eigener Meldung und eigenem Tab-Titel ([Abschnitt 16.2](#16-schutz-bei-sperren-und-fehlern-kurz-warten-und-notbremse)).
+
+---
+
+## 28. Für US-Konten (amazon.com → ebay.com)
+
+Gilt, wenn unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“ steht (Überblick in `konto-und-installation.md`, Abschnitt 21). Bedienung und Ablauf des Trackers sind gleich. Anders ist Folgendes:
+
+**Das Land kommt aus deinem Zugang.** In der Karte „Filter“ steht bei „eBay-Seite“ keine Auswahl mehr, sondern „Land: USA“ (beim Darüberfahren: „Das Land kommt aus deinem Zugang. Danach richten sich Amazon-Prüfung, Upload und Links.“). Für US-Konten heißt das:
+- „Angebote von eBay laden“ holt den Bericht von ebay.com, geprüft wird auf amazon.com, hochgeladen wird zu ebay.com. Die Links in der Tabelle führen zu ebay.com und amazon.com, die Links für den Google-Sheets-Abgleich zu amazon.com.
+- Aus dem Bericht übernimmt der Tracker die Angebote, die laut Spalte „Listing site“ zu den USA gehören (auch Angebote bei eBay Motors). Gehört keins dazu, kommt: „Kein Angebot im Bericht gehört zu USA – in der Spalte „Listing site“ steht: … Es wird nichts geprüft.“
+- Im Tracker-Profil musst du bei amazon.com mit einer US-Lieferadresse und Dollar-Preisen angemeldet sein und bei ebay.com.
+
+**Notbremse bei falscher Lieferadresse oder Währung.** Zeigt amazon.com im Tracker-Profil keine US-Lieferadresse oder Preise in Euro (bzw. einer anderen fremden Währung) statt Dollar, zieht der Tracker die Notbremse **schon beim ersten betroffenen Artikel** – nicht erst nach 200 wie in Abschnitt 16.2:
+- Meldung (rot), je nach Fall: „⛔ Notbremse: amazon.com liefert nicht an eine US-Adresse (Lieferort: „…“) – im Tracker-Profil bei Amazon oben links unter „Deliver to“ eine US-PLZ einstellen. Lauf angehalten, nichts hochgeladen.“ bzw. „⛔ Notbremse: amazon.com zeigt Preise in Euro statt Dollar – im Tracker-Profil bei Amazon unter „Language & Currency“ die Währung USD einstellen. Lauf angehalten, nichts hochgeladen.“ (statt „Euro“ kann „einer fremden Währung“ stehen).
+- Tab-Titel: „⛔ Tracker angehalten – Land passt nicht“.
+- In der Spalte „Status“ beginnen die betroffenen Zeilen mit „ERROR_LAND“ (davor kann „Error: “ stehen). Sie gelten als vorübergehend: Nichts wird auf 0 gesetzt oder beendet, es wird nichts hochgeladen.
+
+**Was du nach dieser Notbremse tust:**
+1. Im Tracker-Profil bei amazon.com oben links unter „Deliver to“ eine US-Postleitzahl einstellen bzw. unter „Language & Currency“ die Währung USD.
+2. Eine Produktseite auf amazon.com öffnen und prüfen, ob Lieferadresse und Dollar-Preis stimmen.
+3. „Lauf starten“ klicken. Der Lauf macht an der Stelle weiter; die Zeilen mit „ERROR_LAND“ werden dabei noch einmal geprüft.
+
+**Wenn sich das Land ändert** (anderer Zugang, Umstellung durch den Betreiber), passt der Tracker sich an:
+- Läuft gerade ein Lauf, hält er an: „Das Land wurde geändert, jetzt: USA. Lauf angehalten. Bitte den Angebotsbericht neu laden.“
+- Ein geladener Bericht des alten Landes startet keinen Lauf: „Der geladene Angebotsbericht gehört zu Deutschland, eingestellt ist USA – bitte den Bericht neu laden.“ (bzw. umgekehrt). Ein angefangener Lauf des alten Landes wird nicht fortgesetzt: „Der angefangene Lauf gehört zu …, eingestellt ist … – bitte den Angebotsbericht neu laden.“
+- Hat sich das Land während eines Laufs geändert, wird am Ende nichts hochgeladen: „Upload zu eBay übersprungen: das Land wurde während des Laufs geändert.“
+- Lösung jeweils: „Angebote von eBay laden“ (oder einen Bericht des richtigen Landes wählen) und dann „Lauf starten“.

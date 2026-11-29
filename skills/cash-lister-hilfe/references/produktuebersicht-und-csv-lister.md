@@ -24,6 +24,7 @@ Manche Kunden sagen zur Verkaufs-Übersicht auch „Produktübersicht“. In der
   - [A10. Wo die Daten liegen](#a10-wo-die-daten-liegen)
   - [A11. Häufige Fragen zur Verkaufs-Übersicht](#a11-häufige-fragen-zur-verkaufs-übersicht)
   - [A12. Probleme und Lösungen zur Verkaufs-Übersicht](#a12-probleme-und-lösungen-zur-verkaufs-übersicht)
+  - [A13. Für US-Konten (amazon.com → ebay.com)](#a13-für-us-konten-amazoncom--ebaycom)
 - [Teil B: CSV-Lister](#teil-b-csv-lister)
   - [B1. Was der CSV-Lister ist](#b1-was-der-csv-lister-ist)
   - [B2. Wer den CSV-Lister sieht und wie du ihn öffnest](#b2-wer-den-csv-lister-sieht-und-wie-du-ihn-öffnest)
@@ -45,6 +46,7 @@ Manche Kunden sagen zur Verkaufs-Übersicht auch „Produktübersicht“. In der
   - [B18. Schritt für Schritt: dein erster Lauf](#b18-schritt-für-schritt-dein-erster-lauf)
   - [B19. Häufige Fragen zum CSV-Lister](#b19-häufige-fragen-zum-csv-lister)
   - [B20. Probleme und Lösungen zum CSV-Lister](#b20-probleme-und-lösungen-zum-csv-lister)
+  - [B21. Für US-Konten (amazon.com → ebay.com)](#b21-für-us-konten-amazoncom--ebaycom)
 - [Neu in Version 46.0](#neu-in-version-460)
 - [Was dieser Bereich nicht sicher weiß](#was-dieser-bereich-nicht-sicher-weiß)
 
@@ -85,7 +87,7 @@ Die Verkaufs-Übersicht holt sich **nichts selbst** bei eBay. Sie wertet nur zwe
 Wichtig dabei:
 
 - Die Seite erkennt den Bericht **am Inhalt (an der Kopfzeile)**, nicht am Dateinamen und nicht daran, in welches Feld du ihn ziehst. Ziehst du den Bestellbericht aus Versehen in das Feld für aktive Angebote, wird er trotzdem richtig als Bestellbericht eingelesen.
-- Der Angebotsbericht wird mit **englischen** Spaltennamen erwartet, der Bestellbericht mit **deutschen** Spaltennamen. Ein Bestellbericht mit englischen Spaltennamen wird nicht erkannt.
+- Der Angebotsbericht wird mit **englischen** Spaltennamen erwartet, der Bestellbericht mit **deutschen** Spaltennamen. Ein Bestellbericht mit englischen Spaltennamen wird nicht erkannt. (Ausnahme US-Konten: Dort wird der englische Bestellbericht von ebay.com erkannt, siehe [A13](#a13-für-us-konten-amazoncom--ebaycom).)
 - eBays **Änderungsvorlagen** (z. B. für Preis und Menge) haben zwar ähnliche Spalten, werden aber bewusst **nicht** als Angebotsbericht angenommen – sonst würden sie deine gespeicherten Angebote ersetzen.
 - Die Datei muss eine CSV-Datei mit **Semikolon** als Trennzeichen sein (so, wie eBay sie liefert). Öffne und speichere die Berichte **nicht** vorher in Excel – Excel kann das Trennzeichen oder die Zeichenkodierung ändern, dann erkennt die Seite die Datei nicht mehr.
 - Aus dem Angebotsbericht liest die Seite je Angebot: Artikelnummer, Titel, Custom Label, verfügbare Menge, aktuellen Preis, Startdatum und die Gesamtzahl verkaufter Stück („Sold quantity“).
@@ -372,6 +374,20 @@ Fehler beim Einlesen stehen rot unter den Feldern und beginnen mit „Fehler:“
 | Eintrag „Verkaufs-Übersicht“ in der Seitenleiste ist ausgegraut | Nicht angemeldet, Zugang abgeschaltet oder Abo gesperrt. | Im Dashboard anmelden; bei „Abo gesperrt“ siehe konto-und-installation.md. |
 | Ich finde den Knopf „Verkaufs-Übersicht“ unter „Werkzeuge“ nicht mehr | Den Bereich „Werkzeuge“ im kleinen Fenster gibt es seit 46.0 nicht mehr. | Seitenleiste → „Auswerten“ → „Verkaufs-Übersicht“. |
 
+### A13. Für US-Konten (amazon.com → ebay.com)
+
+Gilt, wenn unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“ steht (Überblick in konto-und-installation.md, Abschnitt 21).
+
+> Hinweis für die Hilfe: Neuere Versionen der Verkaufs-Übersicht haben die Reiter „Berichte“, „Wann zuletzt verkauft“, „Wann zum ersten Mal verkauft“ und „Schlechteste beenden“, und im Reiter „Berichte“ je Bericht die Knöpfe „Holen“ und „Datei wählen“ (für „Aktive Angebote“, „Bestellbericht“ und „Traffic-Bericht“). A1–A12 beschreiben diese Teile nicht. Für US-Konten ist nur das Folgende belegt; alles Weitere zu diesen Reitern ist **nicht sicher belegt** – dann an den Betreiber verweisen.
+
+- Die Verkaufs-Übersicht arbeitet mit den Berichten von **ebay.com**.
+- **Angebotsbericht und Bestellbericht** von ebay.com werden erkannt – auch der englische Bestellbericht von ebay.com (Kopfzeile mit „Sale Date“, „Transaction ID“ und „Order Number“). Die Regel aus A2, dass ein Bestellbericht mit englischen Spaltennamen nicht erkannt wird, gilt für US-Konten also nicht. „Holen“ funktioniert für beide Berichte auch auf ebay.com, wenn du dort im selben Chrome-Profil angemeldet bist.
+- **Traffic-Bericht und „Schlechteste beenden“ gehen für ebay.com noch nicht.** Beim Traffic-Bericht und im Reiter „Schlechteste beenden“ steht dann z. B.: „Für ebay.com kann Cash Lister den Traffic-Bericht noch nicht lesen – dafür fehlt eine echte Beispieldatei. Bitte beim Betreiber melden.“ Diese Meldung kann auch erscheinen, wenn eine eingelesene Datei gar nicht erkannt wird. **Nicht sicher belegt:** wann diese Teile für ebay.com kommen.
+- **Gespeicherte Berichte von ebay.de:** Vor dem Einlesen fragt die Seite: „Die gespeicherten Berichte stammen von ebay.de, dein Konto ist auf ebay.com eingestellt – das ist ein anderer Shop. …“ Mit „OK“ fällt der gespeicherte Verkaufsverlauf von ebay.de weg (die Übersicht speichert immer nur einen Shop), mit „Abbrechen“ bleibt er.
+- Wurde das Land geändert, während die Seite offen war: „Dein Konto ist inzwischen auf ebay.com eingestellt, diese Seite noch auf ebay.de – bitte die Seite neu laden.“
+- Kalendertage („heute“, Tage ohne Verkauf, Datum im Dateinamen) rechnet die Seite bei US-Konten in der Zeitzone, in der ebay.com seine Berichte erstellt (US-Westküste), nicht nach deutscher Zeit.
+- **Beenden-CSV:** **Nicht sicher belegt:** ob ebay.com die Beenden-Datei in jedem Fall unverändert annimmt. Prüf nach dem Hochladen im Seller Hub von ebay.com das Ergebnis (bei den Uploads „Download results“) und frag bei Fehlern den Betreiber.
+
 ---
 
 ## Teil B: CSV-Lister
@@ -385,7 +401,7 @@ Der CSV-Lister stellt Produkte aus deiner **Produkt-Datenbank** auf eBay ein –
 
 **Du musst keine CSV-Datei selbst bauen oder hochladen.** Die Produkte kommen aus deiner Produkt-Datenbank (dorthin kommen sie über den Import, siehe produkte-finden-und-datenbank.md). Die Produkt-Datenbank liegt seit Version 46.0 für dein Konto auf dem Server – wie der CSV-Lister damit umgeht, steht in [B3](#b3-die-gemeinsame-produkt-datenbank-und-in-arbeit).
 
-Der CSV-Lister ist auf **eBay.de** ausgelegt: Die Datei ist für Deutschland und Euro angelegt, und die Kategorien kommen aus dem deutschen eBay-Kategoriebaum.
+Der CSV-Lister ist auf **eBay.de** ausgelegt: Die Datei ist für Deutschland und Euro angelegt, und die Kategorien kommen aus dem deutschen eBay-Kategoriebaum. **Ausnahme US-Konten** (unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“): Dann baut er die Datei für ebay.com – siehe [B21](#b21-für-us-konten-amazoncom--ebaycom).
 
 Die Seite trägt oben den Hinweis „CSV-Lister **neu · im Test**“ und darunter „Angebote aus der Datenbank bauen und als Datei bei eBay hochladen“. Browser-Lister und CSV-Lister gibt es nebeneinander; du kannst wählen, welchen du benutzt, oder beide gleichzeitig laufen lassen (siehe [B3](#b3-die-gemeinsame-produkt-datenbank-und-in-arbeit)).
 
@@ -448,7 +464,7 @@ Bevor ein Lauf startet, muss alles hier erfüllt sein. Die Punkte 1 bis 3 prüft
 3. **Artikelstandort** (Ort oder PLZ) in den Einstellungen.
 4. **Server erreichbar** und Abo aktiv. Die Produkt-Datenbank, das Tageskontingent und die eBay-Abfragen laufen über den Server des Betreibers.
 5. **Bei eBay angemeldet** – im Seller Hub, **im selben Chrome-Profil**. Der Upload läuft über deinen Seller Hub.
-6. **Domain „DE“** in den Einstellungen: Reiter „Preise & Listing“ → Karte „Listing“ → „Domain“ (darunter steht „eBay-Seite, z. B. DE = ebay.de“). Nach einer frischen Installation steht dort normalerweise „DE“; wurden deine Einstellungen vom Server zurückgeholt oder importiert, steht dort der übernommene Wert. Prüfe es vor dem ersten Lauf trotzdem. Die Domain bestimmt zwei Dinge: auf welcher eBay-Seite der Upload stattfindet (bei „DE“ im Seller Hub von ebay.de) und in welcher Sprache die KI den Titel schreibt (bei „DE“ deutsch, bei „USA“ englisch). Steht dort „Keine“, kommt beim Upload „Keine eBay-Domain eingestellt (Einstellungen → Preise & Listing → „Domain“).“
+6. **Domain „DE“** in den Einstellungen: Reiter „Preise & Listing“ → Karte „Listing“ → „Domain“ (darunter steht „eBay-Seite, z. B. DE = ebay.de“). Nach einer frischen Installation steht dort normalerweise „DE“; wurden deine Einstellungen vom Server zurückgeholt oder importiert, steht dort der übernommene Wert. Prüfe es vor dem ersten Lauf trotzdem. Die Domain bestimmt zwei Dinge: auf welcher eBay-Seite der Upload stattfindet (bei „DE“ im Seller Hub von ebay.de) und in welcher Sprache die KI den Titel schreibt (bei „DE“ deutsch, bei „USA“ englisch). Steht dort „Keine“, kommt beim Upload „Keine eBay-Domain eingestellt (Einstellungen → Preise & Listing → „Domain“).“ In neueren Versionen (unten in der Seitenleiste steht „Marktplatz: …“) entfällt dieser Punkt: Das Land kommt aus deinem Zugang; für US-Konten siehe [B21](#b21-für-us-konten-amazoncom--ebaycom).
 7. **Seller Hub auf Deutsch, Englisch oder Italienisch.** Der Upload sucht im Seller Hub den Knopf „Vorlage hochladen“ (bzw. „Upload template“ / „Carica modello“) und „Datei auswählen“ (bzw. „Choose file“ / „Scegli il file“). In anderen Sprachen findet er ihn nicht.
 8. **Eigener OpenAI-Schlüssel mit Guthaben** in den Einstellungen: Reiter „KI“ → Karte „KI (OpenAI)“ → „OpenAI-API-Schlüssel (für die Titel-Generierung)“. Die KI erzeugt den Titel und füllt die Artikelmerkmale. **Achtung:** Die Statuszeile prüft den Schlüssel **nicht** – „Bereit zum Listen“ kann grün sein, obwohl er fehlt. Fehlt er, ist er ungültig oder ist das Guthaben leer, scheitert der KI-Titel bei jedem Produkt; die Produkte werden dann zurückgestellt (siehe [B20](#b20-probleme-und-lösungen-zum-csv-lister)).
 9. **Freie Produkte in der Produkt-Datenbank.** Ist sie leer, kommt „Die Produkt-Datenbank ist leer.“; sind alle in Arbeit, kommt „Alle … Produkte der Datenbank sind gerade in Arbeit – auf diesem oder einem anderen Gerät, oder sie warten auf ein eBay-Ergebnis.“
@@ -1256,6 +1272,37 @@ Die meisten Meldungen beim Start stehen in der Hinweiszeile mit „Nicht gestart
 | Amazon-Tabs bleiben nach dem Lauf offen | Am Laufende schließt die Seite offene Amazon-Tabs des Laufs selbst. Bleiben trotzdem welche, kannst du sie von Hand schließen. |
 | Der CSV-Lister fehlt in der Seitenleiste oder zeigt „Dieses Modul ist noch im Test“ | Alte Version geladen. Mit `update.bat` aktualisieren, Chrome komplett neu starten (bzw. unter `chrome://extensions` „Neu laden“). Bleibt es, Betreiber fragen. |
 | Der Knopf „Einstellungen“ öffnet „Preise & Listing“, ich suche die Rahmenbedingungen | Oben auf der Einstellungsseite den Reiter „eBay & Rahmenbedingungen“ anklicken. |
+
+### B21. Für US-Konten (amazon.com → ebay.com)
+
+Gilt, wenn unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“ steht (Überblick in konto-und-installation.md, Abschnitt 21). Bedienung, Statuskarte, Tageskontingent und Ablauf sind gleich. Anders ist Folgendes:
+
+**Voraussetzungen**
+- Hochgeladen wird im Seller Hub von **ebay.com**. Dort musst du im selben Chrome-Profil angemeldet sein.
+- Die Namen deiner Rahmenbedingungen (Versand, Zahlung, Rücknahme) Buchstabe für Buchstabe so, wie sie im Seller Hub von ebay.com heißen.
+- Im Lister-Profil bei amazon.com angemeldet, mit US-Lieferadresse und Dollar-Preisen (siehe unten).
+- Punkt 6 aus B4 („Domain „DE““) entfällt: Das Land kommt aus deinem Zugang.
+
+**Die Datei**
+- Der CSV-Lister baut die Datei nach eBays Upload-Vorlage für **ebay.com** (Komma statt Semikolon als Trennzeichen). In der Statuskarte steht beim Punkt „Muster-CSV“ z. B. „… Spalten, davon … Merkmalspalten (Vorlage für ebay.com)“.
+- **Titel und Artikelmerkmale** schreibt die KI auf Englisch.
+- **Zustand:** immer „Neu“, ohne Zustandsbeschreibung. Die „Neu: Sonstige“-Einstellungen wirken nicht, und damit entfällt auch die Gebührenprüfung aus B11.
+- **Marke:** „Unbranded“ statt „Markenlos“. Der Schalter „Markenlos listen“ wirkt sonst wie in B10 beschrieben.
+- **Kennung:** Findet der CSV-Lister auf der Amazon-Seite eine gültige Nummer (wie in B10, „EAN“), trägt er sie ein – eine UPC als UPC, sonst als EAN. Ohne Nummer steht in der UPC-Spalte „Does not apply“ (statt „Nicht zutreffend“). Leere Pflicht-Kennungen bekommen ebenfalls „Does not apply“.
+- **Keine Mehrwertsteuer, keine GPSR-Angaben, kein Spielzeug-Warnhinweis.** In der Statuskarte steht beim Punkt „Produkt-Filter (Einstellungen)“ „GPSR aus (gibt es auf amazon.com nicht)“.
+- Das Merkmal zur kalifornischen Warnpflicht („Prop 65“) füllt der CSV-Lister nie aus.
+
+**eBay Motors wird gemieden.** Schlägt eBay zum Titel Kategorien aus eBay Motors vor, nimmt der CSV-Lister den ersten Vorschlag außerhalb davon. Schlägt eBay **nur** eBay-Motors-Kategorien vor:
+1. Das Produkt wird **zurückgestellt** und bleibt in der Produkt-Datenbank. In der Tabelle „Produkte dieses Laufs“ steht „zurückgestellt“ mit dem Grund „nur eBay-Motors-Kategorien vorgeschlagen (…) – zurückgestellt; schlägt eBay im nächsten Lauf wieder nur eBay Motors vor, wird es aussortiert“.
+2. Schlägt eBay in einem **späteren** Lauf wieder nur eBay Motors vor, wird das Produkt **aussortiert** und verlässt die Produkt-Datenbank. Grund: „nur eBay-Motors-Kategorien vorgeschlagen (…) (auch schon in einem früheren Lauf)“. Im selben Lauf wird nie aussortiert.
+
+**Amazon zeigt keine US-Lieferadresse oder keine Dollar-Preise:** Der Lauf hält an wie bei einem technischen Fehler (B16). Die rote Box zeigt z. B. „amazon.com liefert nicht an eine US-Adresse (Lieferort: „…“) – im Lister-Profil bei Amazon oben links unter „Deliver to“ eine US-PLZ einstellen“. Das Produkt bleibt in der Produkt-Datenbank. Lieferadresse bzw. Währung (USD, unter „Language & Currency“) bei Amazon richtig einstellen und neu starten.
+
+**Wenn sich das Land ändert:**
+- Eine fertige Datei für das alte Land wird nicht hochgeladen: „Die Datei ist für ebay.de gebaut, dieser Zugang ist jetzt auf ebay.com eingestellt – nicht hochgeladen.“
+- Wartende Produkte aus einem Lauf für das andere Land holt „Ergebnisse bei eBay abholen“ nicht ab: „… wartende(s) Produkt(e) stammen aus einem Lauf für ebay.de, dieser Zugang ist jetzt auf ebay.com eingestellt – nicht abgeholt. Das Ergebnis im Seller Hub von ebay.de prüfen; wurde die Datei nie hochgeladen, „Wartende vergessen“.“
+- „Der Server führt diesen Zugang für ebay.com, die Extension ist auf ebay.de eingestellt – Lauf nicht gestartet. …“: Dashboard neu laden oder ab- und wieder anmelden, damit die Extension das Land deines Zugangs übernimmt.
+- Andere Meldungen beim Start, die mit „Lauf nicht gestartet. Bitte melden.“ enden (z. B. „Kategorie-Baum passt nicht: …“): Das liegt nicht an dir – Text kopieren und dem Betreiber schicken.
 
 ---
 

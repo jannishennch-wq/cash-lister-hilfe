@@ -36,6 +36,7 @@ Stand: Version 46.3.
 26. [Probleme und Lösungen](#26-probleme-und-lösungen)
 27. [Neu in Version 46.0](#27-neu-in-version-460)
 28. [Was dieser Bereich nicht sicher beantworten kann](#28-was-dieser-bereich-nicht-sicher-beantworten-kann)
+29. [Für US-Konten (amazon.com → ebay.com)](#29-für-us-konten-amazoncom--ebaycom)
 
 ---
 
@@ -519,6 +520,8 @@ Auf der Amazon-Seite prüft die Extension jedes Produkt der Reihe nach. **Die er
 
 Danach folgen Titel und Bild – Fehler dort siehe [Abschnitt 10](#10-titel) und [23](#23-der-statusbericht-und-alle-meldungen).
 
+**US-Konten (amazon.com → ebay.com):** Dort prüft die Extension zusätzlich Lieferadresse und Währung auf amazon.com (der Lauf hält sonst an), „GPSR-Angaben übernehmen“ wirkt nicht, und der kostenlose Versand wird nach Prime beurteilt – siehe [Abschnitt 29](#29-für-us-konten-amazoncom--ebaycom).
+
 Wo die Schalter stehen: Einstellungen, Reiter „Produkt-Filter“. Karte „Beim Listen“ (neben der Überschrift klein: „gilt im Browser-Lister und im CSV-Lister“) mit „Nur FBA“, „Nur chinesische Verkäufer“, „GPSR-Angaben übernehmen“, „Markenlos listen“ und „Bildabgleich gegen fremde Angebote“. „Markenlos listen“ wirkt nur im CSV-Lister; der Browser-Lister trägt als Marke immer „Unbranded“ ein, egal wie dieser Schalter steht (siehe [Abschnitt 12](#12-artikelmerkmale)). Karte „Amazon-Filter“ (klein: „jeder Filter hat seinen eigenen Schalter“) mit „Max. verlängerte Lieferzeit“, „Mind. Sterne“, „Mind. Bewertungen“, „Mind. Lagerbestand“, „Preis ab“, „Preis bis“ und „Nur Verkauf durch Amazon“. Karte „Blacklist“.
 
 ### 9.1 „Nur FBA“ – die Buybox-Prüfung
@@ -673,7 +676,7 @@ Die Extension füllt die Merkmale in dieser Reihenfolge:
 4. **Leere optionale Felder** (nur Produkte aus der Produkt-Datenbank, nur wenn „Optionale Artikelmerkmale mit KI ausfüllen“ an ist): Die Extension sieht sich etwa die ersten fünf optionalen Felder an (Felder für Länge, UPC/EAN/GTIN/ISBN/Barcode und „Device Charging Range“ lässt sie aus) und füllt die leeren davon mit dem KI-Suchbegriff. Einen solchen Suchbegriff gibt es nur auf USA/CA/UK/AU. Auf DE, FR, IT, ES und NL hat die Extension also keinen Wert, den sie dort eintragen könnte – sie schickt dann einen leeren Wert. **Nicht sicher belegt:** ob der Schalter auf diesen Domains bei eBay überhaupt etwas Sichtbares bewirkt.
 5. **Merkmale von der Amazon-Seite:** Die Produktinformationen von Amazon werden eingetragen, bis zusammen etwa 43 Merkmale belegt sind. Wörter aus dem eingebauten Wortfilter werden entfernt; Merkmale mit problematischen Bezeichnungen fallen weg.
 6. **Marke:** Die Extension trägt als Marke immer „Unbranded“ ein.
-7. **EAN/UPC:** Auf UK, DE, FR, IT, ES, NL wird als EAN „Does not apply“ gesetzt, auf den anderen Domains als UPC „Does Not Apply“.
+7. **EAN/UPC:** Auf UK, DE, FR, IT, ES, NL wird als EAN „Does not apply“ gesetzt, auf den anderen Domains als UPC „Does Not Apply“. Bei US-Konten (amazon.com → ebay.com) als UPC „Does not apply“; was dort sonst bei den Merkmalen anders ist, steht in [Abschnitt 29](#29-für-us-konten-amazoncom--ebaycom).
 
 Felder zu Personalisierung und Kundenbewertung füllt die Extension nicht selbst aus.
 
@@ -753,6 +756,8 @@ Der Browser-Lister rechnet keine eBay-Gebühren in den Preis ein – es zählen 
 ## 16. Zustand: „Neu“ oder „Neu: Sonstige“
 
 ### 16.1 Wie entschieden wird
+
+**US-Konten (amazon.com → ebay.com):** immer „Neu“, „Neu: Sonstige“ gibt es dort nicht ([Abschnitt 29](#29-für-us-konten-amazoncom--ebaycom)). Das Folgende gilt für Deutschland.
 
 Auf eBays Seite „Passendes Produkt finden“ wählt die Extension den Zustand:
 
@@ -1316,3 +1321,32 @@ Bei diesen Fragen offen sagen, dass es nicht sicher belegt ist, und an den Betre
 - Was passiert, wenn der Rechner während eines Laufs in den Ruhezustand geht.
 - Eine empfohlene Zahl bei „Gleichzeitig“ und wie lange ein Produkt im Durchschnitt dauert.
 - Die Prüfung des Angebotsformats (Auktion/Sofort-Kaufen): Zu dieser Prüfung gibt es keine Beschreibung – bei Fragen an den Betreiber wenden.
+
+## 29. Für US-Konten (amazon.com → ebay.com)
+
+Gilt nur, wenn unten in der Seitenleiste „Marktplatz: amazon.com → ebay.com“ steht (Überblick in `references/konto-und-installation.md`, Abschnitt 21). Bedienung, Knöpfe und Ablauf des Browser-Listers sind gleich. Anders ist Folgendes:
+
+**Vor dem Start:** Im Chrome-Profil des Listers bei amazon.com angemeldet sein, mit einer US-Lieferadresse (oben links unter „Deliver to“ eine US-Postleitzahl) und Preisen in Dollar, und bei ebay.com. Die Produkte aus der Produkt-Datenbank öffnet der Lister auf amazon.com; aus dem Konkurrenz-Scanner nimmt er nur Funde für die USA.
+
+**Zusätzliche Prüfung auf der Amazon-Seite: Lieferadresse und Währung.** Zeigt amazon.com keine US-Lieferadresse oder Preise in Euro (bzw. einer anderen fremden Währung) statt Dollar:
+- Im Amazon-Tab steht vorne im Tab-Titel „WARNUNG! KEINE US-LIEFERADRESSE BEI AMAZON - “ bzw. „WARNUNG! AMAZON ZEIGT EURO STATT DOLLAR - “.
+- Der Lauf hält sofort an. Die Meldung beginnt mit „Browser-Lister angehalten: amazon.com liefert nicht an eine US-Adresse …“ bzw. „Browser-Lister angehalten: amazon.com zeigt Preise in Euro statt Dollar …“ und sagt, was du einstellen sollst („Deliver to“ bzw. „Language & Currency“). Sie endet mit „Danach neu starten.“
+- Das Produkt zählt **nicht** als fehlgeschlagen. Es geht zurück in die Produkt-Datenbank (ein Fund des Konkurrenz-Scanners zurück in die Liste „Gefundene Produkte“). Im Statusbericht steht es mit „Hinweis“.
+- **Was du tust:** Im Lister-Profil bei Amazon die US-Postleitzahl bzw. die Währung USD einstellen und den Browser-Lister neu starten.
+
+**Kostenloser Versand (Prime):** Die Prüfung „Produkt hat keinen kostenlosen Versand“ geht auf amazon.com davon aus, dass du mit Prime einkaufst. Kostenlose Lieferung ohne Bedingung oder ein Prime-Angebot besteht. Ein Angebot ohne Prime-Kennzeichen, das erst ab einem Mindestbestellwert („over $…“) kostenlos geliefert wird, besteht nur, wenn der Amazon-Preis diesen Wert erreicht.
+
+**Lagertext:** Erkennt die Extension den Verfügbarkeitstext auf amazon.com nicht, steht im Statusbericht „Produkt ist nicht auf Lager (Lagertext nicht erkannt: „…“)“. Das Produkt wird übersprungen wie jedes nicht lieferbare Produkt. Passiert das bei Produkten, die eindeutig lieferbar sind, schick dem Betreiber den Text aus den Anführungszeichen.
+
+**Im eBay-Formular:**
+- **Zustand:** immer „Neu“. „Als „Neu: Sonstige“ listen (Standard)“, „NUR „Neu: Sonstige“ listen“ und die Haken in den Preisregeln wirken nicht, eine Zustandsbeschreibung wird nicht eingetragen.
+- **Zustands-Kacheln** (z. B. Mode): Die Extension wählt die Kachel „new with tags“ oder „new with box“. Findet sie keine: „Zustand nicht wählbar: keine passende Zustands-Kachel gefunden (gesucht: „new with tags“, „new with box“)“.
+- **Kennung:** als UPC „Does not apply“.
+- **Marke:** wie immer „Unbranded“.
+- **Titel und KI-Artikelmerkmale:** auf Englisch.
+- **Leere Pflichtmerkmale** bekommen „Details In Description“. Einen eigenen KI-Suchbegriff (wie in Abschnitt 12 für die frühere Domain „USA“ beschrieben) gibt es nicht; in eBays Produktsuche trägt die Extension den Amazon-Titel ein.
+- Das Merkmal zur kalifornischen Warnpflicht („Prop 65“) füllt die Extension nie aus.
+- **Kein Spielzeug-Warnhinweis** in der Beschreibung. Steht `_SPIELZEUG_WARNUNG_` in deiner Vorlage, wird der Platzhalter einfach entfernt.
+- **Keine GPSR-Angaben** und **keine Mehrwertsteuer**, auch wenn die Schalter von früher noch an sind.
+
+**Nicht sicher belegt:** ob die Texte von amazon.com und ebay.com (Lagertexte, Versandtexte, Zustands-Kacheln) in jedem Fall erkannt werden. Fallen dir viele Produkte mit derselben ungewöhnlichen Meldung auf, schick dem Betreiber einen Screenshot.

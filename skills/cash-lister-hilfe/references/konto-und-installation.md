@@ -43,6 +43,7 @@ Dieser Bereich erklärt, wie du Cash Lister installierst, dich im Dashboard anme
 18. [Probleme und Lösungen (Sammelstelle)](#18-probleme-und-lösungen-sammelstelle)
 19. [Was diese Hilfe nicht sicher weiß](#19-was-diese-hilfe-nicht-sicher-weiß)
 20. [Neu in Version 46.0](#20-neu-in-version-460)
+21. [Für US-Konten (amazon.com → ebay.com)](#21-für-us-konten-amazoncom--ebaycom)
 
 ---
 
@@ -1348,3 +1349,61 @@ Was Kunden der bisherigen Version (45.4/45.5) in diesem Bereich jetzt anders fin
 - Unverändert: das Update-Programm (`update.bat`, `update.ps1`, `update.command`, `Updater-erneuern`), die Einrichtungsdatei, die Regeln der Einstellungs-Sicherung (Konflikt, „zuletzt gesichert gilt", 512 KB) und die Meldungen beim Anmelden (einige jetzt mit echten Umlauten; neu dazu kommen „Anmeldung abgelehnt: Abo gesperrt." und „Keine Antwort vom Hintergrunddienst – bitte noch einmal versuchen.").
 
 Weitere Änderungen in anderen Bereichen (z. B. Dashboard, Browser-Lister, Tracker, Produkt-Datenbank, Einstellungen) stehen in den jeweiligen Bereichen dieser Hilfe.
+
+---
+
+## 21. Für US-Konten (amazon.com → ebay.com)
+
+Cash Lister kann neben Deutschland (amazon.de → ebay.de) auch für die USA arbeiten: Produkte von **amazon.com** werden auf **ebay.com** gelistet und dort mit dem Tracker abgeglichen. Hier steht, was bei einem US-Konto anders ist. Für deutsche Konten ändert sich dadurch nichts.
+
+> Hinweis für die Hilfe: US-Konten gibt es erst in neueren Versionen. Woran du das erkennst: Unten in der Seitenleiste steht eine Zeile „Marktplatz: …". Fehlt sie, kennt die Version des Kunden noch keine Länder – dann gilt, was in den anderen Bereichen über „Domain" steht. Ab welcher Versionsnummer es US-Konten gibt, ist hier **nicht sicher belegt**.
+
+### 21.1 Woran du siehst, welches Land dein Zugang hat
+
+- **Seitenleiste**, unten bei Server-Stand und Anmeldung: „Marktplatz: amazon.com → ebay.com" (USA) bzw. „Marktplatz: amazon.de → ebay.de" (Deutschland).
+- **Einstellungen** → Reiter „Preise & Listing" → Karte „Listing" → Feld „Land": „USA (amazon.com → ebay.com)". Bist du angemeldet, ist die Auswahl grau und darunter steht „Wird über deinen Zugang festgelegt".
+- **Tracker** → Karte „Filter" → bei „eBay-Seite": „Land: USA".
+
+### 21.2 Das Land gehört zu deinem Zugang
+
+- Jeder Zugang hat **genau ein Land**. Das legt der Betreiber fest. Solange du angemeldet bist, kannst du es in der Extension nicht umstellen.
+- Die Extension übernimmt das Land beim Anmelden und bei den regelmäßigen Prüfungen deiner Anmeldung von selbst. Stellt der Betreiber dein Land um, musst du dich nicht neu anmelden. Zeigt die Seitenleiste danach noch das alte Land, lade das Dashboard neu oder melde dich ab und wieder an.
+- Einstellungen aus einer Sicherung (Datei-Import oder „Einstellungen vom Server holen") ändern das Land nicht. Es gilt immer das Land deines Zugangs.
+- **Beide Länder?** Für jedes Land brauchst du einen eigenen Zugang. Arbeite dann am besten mit einem eigenen Chrome-Profil je Land, denn Einstellungen, Anmeldung und deine Amazon- und eBay-Anmeldung gelten je Chrome-Profil. Ob und wie du einen zweiten Zugang bekommst, klärt der Betreiber.
+- Ändert sich das Land, während ein Modul offen ist, halten Lister und Tracker an bzw. verlangen einen neu geladenen Bericht. Die Meldungen dazu stehen in `references/meldungen-und-fehler.md`, Abschnitt 24.
+
+### 21.3 Was dein Arbeitsprofil braucht
+
+In dem Chrome-Profil, in dem Browser-Lister, CSV-Lister und Tracker laufen:
+
+1. Bei **amazon.com** angemeldet und mit einer **Lieferadresse in den USA**: bei Amazon oben links unter „Deliver to" eine US-Postleitzahl einstellen.
+2. Preise in **US-Dollar**: bei Amazon unter „Language & Currency" die Währung USD einstellen.
+3. **Prime:** Cash Lister geht bei amazon.com davon aus, dass du mit Prime einkaufst. Ein Prime-Angebot zählt deshalb als versandkostenfrei. Ein Angebot ohne Prime-Kennzeichen, das erst ab einem Mindestbestellwert („over $…") kostenlos geliefert wird, zählt nur, wenn sein Preis diesen Wert erreicht.
+4. Bei **ebay.com** angemeldet (Seller Hub). Tracker, CSV-Lister und Verkaufs-Übersicht holen ihre Berichte und laden ihre Dateien über deine ebay.com-Sitzung.
+
+Zeigt amazon.com keine US-Lieferadresse oder Preise in Euro (oder einer anderen fremden Währung) statt Dollar, hören Lister und Tracker **sofort** auf. So entstehen keine falschen Ergebnisse: Kein Produkt wird deswegen aus der Produkt-Datenbank genommen, kein Angebot auf 0 gesetzt. Stell die Lieferadresse bzw. die Währung bei Amazon richtig ein und starte dann neu (Meldungen: `references/meldungen-und-fehler.md`, Abschnitt 24).
+
+### 21.4 Beträge und Sprache
+
+- Alle Beträge sind **US-Dollar**. In den Einstellungen steht deshalb „$" statt „€", z. B. „Fester Aufschlag ($)", in den Preisregeln „ab $ … bis $ …" und bei „Preis ab"/„Preis bis" „in $". Umgerechnet wird nichts: Aufschläge und Preisgrenzen sind Dollar-Beträge.
+- Titel und Artikelmerkmale schreibt die KI auf **Englisch**.
+- Die Oberfläche von Cash Lister (Dashboard, Einstellungen, Module, Meldungen) bleibt **deutsch**.
+
+### 21.5 Was bei US-Konten anders ist – Überblick
+
+| Bereich | Bei einem US-Konto | Ausführlich |
+|---|---|---|
+| Einstellungen | Ausgeblendet sind „Mehrwertsteuer im Angebot angeben", „Mehrwertsteuersatz", „GPSR-Angaben übernehmen", „Als „Neu: Sonstige" listen (Standard)", „NUR „Neu: Sonstige" listen", der Haken „Neu: Sonstige" in den Preisregeln und die Karte „Neu: Sonstige". Gespeicherte Werte bleiben, wirken auf ebay.com aber nicht. | `references/einstellungen.md`, 6.1 |
+| Browser-Lister | Immer Zustand „Neu". Kennung UPC mit „Does not apply". Kein Spielzeug-Warnhinweis, keine GPSR-Angaben, keine Mehrwertsteuer. Titel und Merkmale auf Englisch. | `references/listen-auf-ebay.md`, 29 |
+| CSV-Lister | Upload-Vorlage von ebay.com. Marke „Unbranded" statt „Markenlos", UPC statt EAN (ohne Nummer „Does not apply"). Kategorien von eBay Motors werden gemieden. | `references/produktuebersicht-und-csv-lister.md`, B21 |
+| Tracker | Prüft auf amazon.com, lädt zu ebay.com hoch. „eBay-Seite" ist nur noch eine Anzeige („Land: USA"). Notbremse, wenn amazon.com keine US-Lieferadresse oder keine Dollar-Preise zeigt. | `references/tracker.md`, 28 |
+| Produkt-Datenbank und Knopf „→ Datenbank" | Links von amazon.de werden nicht aufgenommen. Produkte öffnen sich auf amazon.com. | `references/produkte-finden-und-datenbank.md`, 17 |
+| Konkurrenz-Scanner | Nur Verkäufer-Seiten von ebay.com. Sucht auf amazon.com. | `references/produkte-finden-und-datenbank.md`, 17 |
+| Verkaufs-Übersicht | Angebotsbericht und Bestellbericht von ebay.com gehen. Traffic-Bericht und „Schlechteste beenden" gehen für ebay.com noch nicht. | `references/produktuebersicht-und-csv-lister.md`, A13 |
+
+### 21.6 Was hier nicht sicher belegt ist
+
+- Ab welcher Versionsnummer es US-Konten gibt.
+- Ob für US-Konten andere Abo-Preise, eine andere Währung oder andere Zahlungsarten gelten. Abschnitt 7 beschreibt das Abo so, wie es in den AGB steht; Fragen zum Abo eines US-Kontos gehen an den Betreiber.
+- Wann der Traffic-Bericht und „Schlechteste beenden" für ebay.com kommen.
+- Steuern (z. B. Sales Tax), Gebühren und rechtliche Pflichten in den USA: Das ist allgemeines Wissen über eBay und Amazon, nicht Teil dieser Anleitung, und keine verbindliche Auskunft.

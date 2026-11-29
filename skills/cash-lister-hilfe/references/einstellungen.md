@@ -229,6 +229,8 @@ Schaltest du den Schalter an, erscheint darunter eine Liste mit Regeln und der K
 
 "Neu: Sonstige" ist ein eBay-Zustand für neue Ware, deren Verpackung zum Beispiel geöffnet wurde.
 
+**US-Konten (amazon.com → ebay.com):** Beide Schalter und der Haken in den Preisregeln sind ausgeblendet; gelistet wird immer "Neu" (Abschnitt 6.1).
+
 **"Als „Neu: Sonstige“ listen (Standard)"** – Standard: aus.
 - **An:** Produkte werden im Zustand "Neu: Sonstige" gelistet, wenn eBay ihn in der Kategorie anbietet.
 - Bietet eBay den Zustand in der Kategorie nicht an, wird ersatzweise "Neu" genommen – außer "NUR „Neu: Sonstige“ listen" ist an.
@@ -257,6 +259,18 @@ Schaltest du den Schalter an, erscheint darunter eine Liste mit Regeln und der K
 ## 6. Reiter Preise und Listing: Karten Listing und Artikelmerkmale
 
 ### 6.1 Karte "Listing": "Domain"
+
+**Neuere Versionen: "Land" statt "Domain".** Steht unten in der Seitenleiste eine Zeile "Marktplatz: …", heißt dieses Feld "Land" (kleiner Text: "Amazon und eBay, auf denen du arbeitest"). Zur Wahl stehen dann nur "Deutschland (amazon.de → ebay.de)" und "USA (amazon.com → ebay.com)"; "Keine" und die übrigen Länder gibt es dort nicht mehr.
+- **Angemeldet:** Dein Zugang legt das Land fest. Die Auswahl ist grau, darunter steht "Wird über deinen Zugang festgelegt". Umstellen kann es nur der Betreiber.
+- **Nicht angemeldet:** Du kannst das Land selbst wählen. Nach der Anmeldung gilt wieder das Land deines Zugangs.
+- Das Land bestimmt eBay- und Amazon-Seite, die Sprache des KI-Titels (Deutschland → Deutsch, USA → Englisch) und die Produktkennung (Deutschland → EAN, USA → UPC).
+- Was ab "Kleiner Text: …" unten über "Domain", "Keine" und die anderen Länder steht, gilt für ältere Versionen.
+
+**Für US-Konten (amazon.com → ebay.com) zeigt die Einstellungsseite weniger und rechnet in Dollar:**
+- **Ausgeblendet** sind: "Mehrwertsteuer im Angebot angeben" und "Mehrwertsteuersatz" (Reiter "eBay & Rahmenbedingungen", Karte "Beim Einstellen"), "GPSR-Angaben übernehmen" (Reiter "Produkt-Filter", Karte "Beim Listen"), "Als „Neu: Sonstige“ listen (Standard)" und "NUR „Neu: Sonstige“ listen" (Karte "Preise"), der Haken "Neu: Sonstige" in jeder Preisregel und die ganze Karte "Neu: Sonstige" mit der "Zustandsbeschreibung". Auf ebay.com listet Cash Lister immer im Zustand "Neu", ohne Mehrwertsteuer-Angabe und ohne GPSR-Angaben.
+- Was dort früher eingestellt war, bleibt gespeichert und gilt wieder, sobald dein Zugang auf Deutschland steht.
+- **"$" statt "€":** "Fester Aufschlag ($)", in den Preisregeln "ab $ … bis $ … → … % + $ …", bei "Preis ab" und "Preis bis" "in $". Alle Beträge sind Dollar, umgerechnet wird nichts.
+- Was sonst bei US-Konten anders ist, steht in `references/konto-und-installation.md`, Abschnitt 21.
 
 Kleiner Text: "eBay-Seite, z. B. DE = ebay.de". Zur Wahl: "Keine", "USA", "CA", "UK", "AU", "DE", "FR", "IT", "ES", "NL".
 
@@ -384,6 +398,8 @@ Kleiner Text: "Produkte ohne diese Angaben werden übersprungen".
 
 **Wechselwirkungen:** Das GPSR-Bild kommt auch bei "Nur ein Bild bei eBay einstellen" dazu (Abschnitt 11.2). Der CSV-Lister löscht Produkte ohne GPSR-Angaben aus der Produkt-Datenbank.
 
+**US-Konten (amazon.com → ebay.com):** GPSR gibt es dort nicht. Der Schalter ist ausgeblendet und wirkt nicht – auch wenn er von früher noch an ist (Abschnitt 6.1).
+
 ### 7.4 "Markenlos listen" (nur CSV-Lister)
 
 **Was es macht:**
@@ -391,6 +407,8 @@ Kleiner Text: "Produkte ohne diese Angaben werden übersprungen".
 - **Aus:** Die echte Marke (aus den KI-Merkmalen, sonst von Amazon, sonst "Markenlos").
 
 Gilt nur für den CSV-Lister, nicht für den Browser-Lister.
+
+**US-Konten (amazon.com → ebay.com):** Statt "Markenlos" trägt der CSV-Lister "Unbranded" ein, statt "Nicht zutreffend" bei der Kennung "Does not apply" (in der UPC-Spalte). Einzelheiten in `references/produktuebersicht-und-csv-lister.md`, B21.
 
 **EAN:** Mit diesem Schalter hat die EAN nichts zu tun. Der CSV-Lister trägt – egal ob der Schalter an oder aus ist – die echte EAN aus den Amazon-Angaben ein, wenn dort genau eine gültige Nummer steht, sonst "Nicht zutreffend". **Nicht sicher belegt:** in welchen Kategorien eBay eine echte EAN verlangt – im Zweifel an einem Testprodukt prüfen.
 
@@ -490,7 +508,7 @@ Kleiner Text: "höchstens 20". Platzhalter "z. B. 6".
 
 ### 8.6 "Preis ab" und "Preis bis"
 
-Kleiner Text jeweils: "in €". Platzhalter "z. B. 5" bzw. "z. B. 100".
+Kleiner Text jeweils: "in €" (bei US-Konten "in $" – die Grenzen sind dann Dollar-Beträge). Platzhalter "z. B. 5" bzw. "z. B. 100".
 
 **Was es macht:** Grenzen für den **Amazon-Preis** (deinen Einkaufspreis) – nicht für deinen eBay-Preis.
 - **Im Grabber:** Kacheln außerhalb der Grenzen werden nicht übernommen (der durchgestrichene Streichpreis zählt nicht). Hinweis: "× Amazon-Preis außerhalb von … (Einstellungen → Produkt-Filter → „Preis ab“ / „Preis bis“)".
@@ -660,6 +678,8 @@ Gilt nur für den Browser-Lister, nicht für den CSV-Lister.
 Gilt auch für den CSV-Lister.
 **Nicht sicher belegt:** bei welchen eBay-Konten das MwSt-Feld angezeigt wird (das entscheidet eBay, meist bei gewerblichen Konten).
 
+**US-Konten (amazon.com → ebay.com):** Dieser Schalter und "Mehrwertsteuersatz" (11.4) sind ausgeblendet und wirken nicht (Abschnitt 6.1).
+
 ### 11.4 "Mehrwertsteuersatz"
 
 Feld mit "%" dahinter, Platzhalter "z. B. 19".
@@ -681,6 +701,8 @@ Feld mit "%" dahinter, Platzhalter "z. B. 19".
 - Bei Angeboten im Zustand "Neu" wird der Text **nicht** benutzt, weil eBay das Feld dann nicht anbietet.
 
 **Wechselwirkung:** Ob ein Produkt als "Neu: Sonstige" gelistet wird, entscheiden die Schalter in der Karte "Preise" (Abschnitt 5.6). Gilt für den Browser-Lister und den CSV-Lister.
+
+**US-Konten (amazon.com → ebay.com):** Die ganze Karte "Neu: Sonstige" ist ausgeblendet. Weil dort immer "Neu" gelistet wird, trägt Cash Lister keine Zustandsbeschreibung ein (Abschnitt 6.1).
 
 #### Häufige Fragen
 - **"Mein Text erscheint nicht im Angebot."** – Das Angebot war wahrscheinlich im Zustand "Neu". Prüfe die "Neu: Sonstige"-Schalter und die Preisregeln (Abschnitt 5.6).

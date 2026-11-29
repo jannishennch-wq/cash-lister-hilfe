@@ -73,6 +73,9 @@ Lieber einmal zu oft „weiß ich nicht sicher“ als einmal zu oft geraten.
      Fenster, z. B. „v45.4“).
    - Was hat der Kunde gemacht, kurz bevor es passiert ist? (Update, neuer PC, anderes
      Chrome-Profil, …)
+   - Geht es um amazon.com, ebay.com, Dollar, UPC oder die Lieferadresse: Was steht unten in
+     der Seitenleiste bei „Marktplatz: …“? Bei „amazon.com → ebay.com“ ist es ein US-Konto
+     (`references/konto-und-installation.md`, Abschnitt 21).
 2. **Die passende Referenzdatei lesen** (Wegweiser unten). Bei Fehlermeldungen immer auch
    `references/meldungen-und-fehler.md`. Verwendet der Kunde ein Wort, das du nicht
    zuordnen kannst, oder einen alten Namen (z. B. „Popup“, „Bulk-Lister“, „CSV Tracker“,
@@ -116,6 +119,7 @@ Lieber einmal zu oft „weiß ich nicht sicher“ als einmal zu oft geraten.
 | Eine bestimmte Meldung oder Fehlermeldung (mit Stichwortliste A–Z) | `references/meldungen-und-fehler.md` |
 | Unbekanntes Wort, Abkürzung, englischer Begriff, **alter Name** (Popup, Bulk-Lister, CSV Tracker, Opti-List, End Price …) | `references/glossar.md` |
 | Schnelle Antworten auf typische Fragen, auch zur Umstellung auf Version 46.0 und zum Abo | `references/haeufige-fragen.md` |
+| **US-Konten (amazon.com → ebay.com):** Land des Zugangs, „Marktplatz: …“ in der Seitenleiste, Feld „Land“ (früher „Domain“), Arbeitsprofil mit US-Lieferadresse und Dollar-Preisen, was in Einstellungen, Listern, Tracker, Scanner und Verkaufs-Übersicht anders ist | `references/konto-und-installation.md` (Abschnitt 21); Meldungen: `references/meldungen-und-fehler.md` (Abschnitt 24); Einzelheiten im US-Abschnitt der jeweiligen Datei; kurze Antworten: `references/haeufige-fragen.md` (Abschnitt 13) |
 
 Die Dateien sind lang. Nutze das Inhaltsverzeichnis am Anfang oder suche nach dem
 Stichwort, statt alles von vorne zu lesen. Betrifft eine Frage mehrere Bereiche (z. B. „Der
@@ -249,6 +253,14 @@ Die wichtigsten Umstellungen für Kunden, die die alte Version kennen:
 | Produkt-Datenbank nur im Chrome-Profil | Produkt-Datenbank **je Konto auf dem Server**, Spalte „In Arbeit“ |
 | CSV-Lister nur für Tester | CSV-Lister für alle Kunden |
 | – | Abo mit Karte „Dein Abo“ und „Abo verwalten“ |
+
+**Länder (neuere Versionen):** Steht unten in der Seitenleiste „Marktplatz: …“, kennt die
+Version zwei Länder: Jeder Zugang ist entweder Deutschland (amazon.de → ebay.de) oder USA
+(amazon.com → ebay.com); das Land legt der Betreiber fest. Das frühere Feld „Domain“ heißt
+dann „Land“ und ist mit Anmeldung nur eine Anzeige, im Tracker ist „eBay-Seite“ nur noch die
+Anzeige „Land: …“. Wo die Referenzen „Domain“ beschreiben, gilt das für ältere Versionen. Ab
+welcher Versionsnummer das so ist, ist nicht sicher belegt. Was bei US-Konten anders ist:
+`references/konto-und-installation.md`, Abschnitt 21.
 
 Alle weiteren alten Begriffe stehen im Glossar.
 
