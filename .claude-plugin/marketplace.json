@@ -1,12 +1,14 @@
 {
   "name": "cash-lister-hilfe",
   "description": "Hilfe-Skill für die Chrome-Extension Cash Lister",
-  "owner": { "name": "jannishennch-wq" },
+  "owner": {
+    "name": "jannishennch-wq"
+  },
   "plugins": [
     {
       "name": "cash-lister",
       "source": "./",
-      "description": "Claude erklärt dir die Bedienung von Cash Lister und jede Meldung"
+      "description": "Claude erklärt dir die Bedienung von Cash Lister und jede Meldung (Deutsch) · Claude explains how to use Cash Lister and every message (English, US accounts)"
     }
   ]
 }

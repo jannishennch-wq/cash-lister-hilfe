@@ -1,5 +1,15 @@
 # Cash Lister – Hilfe-Skill für Claude
 
+> **English (US accounts):** This repository also contains **cash-lister-help**, the English help skill for Cash Lister
+> accounts on amazon.com → ebay.com. It answers questions about the Dashboard, Browser Lister, CSV Lister, Tracker,
+> Product database, Settings, subscription and every message – using the English names you see in the extension.
+>
+> **Install:** In Claude Code, tell Claude: *Install the skill from https://github.com/jannishennch-wq/cash-lister-hilfe*.
+> On claude.ai or in the Claude app: **Customize → Plugins → + Add → Add marketplace**, enter
+> `jannishennch-wq/cash-lister-hilfe` and add the plugin **cash-lister** (it contains both the German and the English skill).
+> Or download **[cash-lister-help.zip](https://github.com/jannishennch-wq/cash-lister-hilfe/raw/main/cash-lister-help.zip)**
+> and upload it under **Customize → Skills → + Add → Upload skill**. Labels in Claude may change over time.
+
 Mit diesem Skill beantwortet Claude deine Fragen zur Chrome-Extension **Cash Lister**:
 Dashboard, Browser-Lister, CSV-Lister, Tracker, Produkt-Datenbank, Einstellungen, Abo und
 jede Meldung – Schritt für Schritt erklärt.
